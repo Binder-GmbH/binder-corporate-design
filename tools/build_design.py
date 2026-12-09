@@ -264,6 +264,21 @@ def tokens_css():
             group = top
         lines.append(f"  {var_name(path)}: {resolve(path, True)};")
     lines.append("}")
+    # Browsers without light-dark() (before Chrome 123, Safari 17.5, Firefox 120, e.g. iPhones
+    # left on iOS 16) would drop every themed color. They get the light values instead.
+    lines += ["", "/* Browsers without light-dark() (before Chrome 123, Safari 17.5, Firefox 120): light values. */",
+              "@supports not (color: light-dark(#000, #fff)) {", "  :root {"]
+    lines += [f"    --binder-{k}: {v};" for k, v in PALETTE.items() if k in CHART_DARK]
+    for path in FLAT:
+        if FLAT[path].get("dark"):
+            light = dict(FLAT[path])
+            light["dark"] = None
+            FLAT["__light"] = light
+            try:
+                lines.append(f"    {var_name(path)}: {resolve('__light', True)};")
+            finally:
+                del FLAT["__light"]
+    lines += ["  }", "}"]
     return "\n".join(lines) + "\n"
 
 

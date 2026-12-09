@@ -173,6 +173,53 @@
   --binder-opacity-disabled: 0.4;
 }
 
+/* Browsers without light-dark() (before Chrome 123, Safari 17.5, Firefox 120): light values. */
+@supports not (color: light-dark(#000, #fff)) {
+  :root {
+    --binder-chart-a: #fde800;
+    --binder-chart-b: #fabb00;
+    --binder-chart-c: #e95d0f;
+    --binder-chart-d: #e60000;
+    --binder-chart-e: #c3077f;
+    --binder-chart-f: #622181;
+    --binder-chart-g: #38378b;
+    --binder-chart-h: #006fb4;
+    --binder-chart-i: #0099bf;
+    --binder-chart-j: #26965e;
+    --binder-chart-k: #97bf29;
+    --binder-chart-l: #bdcd00;
+    --binder-color-text: #101010;
+    --binder-color-text-muted: #646464;
+    --binder-color-text-on-accent: var(--binder-white);
+    --binder-color-background: var(--binder-white);
+    --binder-color-surface-muted: #f6f7f8;
+    --binder-color-border: #cdcdcd;
+    --binder-color-accent-tint: #fff2f2;
+    --binder-color-accent-ring: #e6000024;
+    --binder-color-secondary: #737373;
+    --binder-color-secondary-hover: #575757;
+    --binder-color-link: var(--binder-red);
+    --binder-color-link-hover: var(--binder-red-dark);
+    --binder-color-link-active: #ff4343;
+    --binder-color-outline: var(--binder-red);
+    --binder-color-outline-hover: #c40000;
+    --binder-color-outline-dark: #101010;
+    --binder-color-outline-tint: #fff2f2;
+    --binder-color-surface: var(--binder-white);
+    --binder-color-surface-accent: var(--binder-gray-100);
+    --binder-field-text: #1d2433;
+    --binder-field-muted: #5f6b7c;
+    --binder-field-border: #cfd6e0;
+    --binder-field-border-hover: #9aa5b4;
+    --binder-field-surface: var(--binder-white);
+    --binder-field-surface-muted: #f4f6f9;
+    --binder-field-error: #c81e1e;
+    --binder-field-error-tint: #fef2f2;
+    --binder-shadow-ring: #10101014;
+    --binder-shadow-key: #1010101f;
+  }
+}
+
 @layer binder {
   /* Buttons, as on binder-world.com since 2026-11-24 (bdxp-typo3 components/_buttons.scss).
      <button class="button">         primary, BINDER Red with a light gradient (btn-primary)
