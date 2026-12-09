@@ -1,19 +1,26 @@
-/* Links, headings, sections, notices, tags, cards.
-   b-link       a link in running text: red, 2 px line that runs back on hover
-   b-title      a heading with the red line above it (design-principles.md: 0.1 × X thick,
-                first three letters long, 0.3 × X above the title; X = cap height ≈ 0.66 em)
-   b-section    a full-width band: white, or b-section-muted (grey)
-   b-quote      a quotation in Source Serif 4 italic (typography.md: quotations only)
-   b-surface    a ground for any box: white, rounded 5 px, raised with a defined shadow.
+/* Links, headings, quotes, notices, surfaces.
+   link       a link in text (binder-world.com .link/.more): no line at rest, on hover a 2 px
+                line grows in from the left (300 ms)
+   title      a heading with the red line above it (design-principles.md): 0.1 em thick,
+                one third of an em above the top of the capitals, flush left, 3ch long
+                (three characters of the heading's font, the width of three letters). It
+                scales with the heading. No markup, no script.
+                Where the capitals start: Source Sans 3 has its ascent at 1 em and its descent
+                at 0.33 em, so in a line of height 1lh they start (1lh - 1.33em) / 2 + 1em - 1cap
+                below the top. If the line would leave the box there, the heading gets the
+                missing space as padding.
+   quote      a quotation in Source Serif 4 italic (typography.md: quotations only)
+   surface    a ground for any box: white, rounded 5 px, raised with a defined shadow.
                 What goes inside is up to the project. Variants:
-                b-surface-flat    white with a grey edge, square (product slider)
-                b-surface-accent  grey, square, a red line on top (card grid)
-                b-surface-muted   grey, no line
-                b-surface-hover   lifts on hover (for a surface that is a link)
-                b-surface-flush   no inner space (an image up to the edges)
-   b-shadow-{sm,md,lg,xl}  the shadow scale on anything (as Tailwind's shadow-sm … shadow-xl) */
-.b-link {
-  background: linear-gradient(currentcolor, currentcolor) 0 100% / 100% var(--binder-link-underline-width) no-repeat;
+                surface-flat    white with a grey edge, square (product slider)
+                surface-accent  grey, square, a red line on top (card grid)
+                surface-muted   grey, no line
+                surface-hover   lifts on hover (for a surface that is a link)
+                surface-flush   no inner space (an image up to the edges)
+   shadow-{sm,md,lg,xl}  the shadow scale on anything (as Tailwind's shadow-sm … shadow-xl)
+   Sections, spacing and grid: Tailwind (py-20, bg-surface-muted, grid-cols-12 …). */
+.link {
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 var(--binder-link-underline-width) no-repeat;
   color: var(--binder-color-link);
   font-weight: var(--binder-link-font-weight);
   text-decoration: none;
@@ -21,47 +28,33 @@
     background-size var(--binder-motion-duration-slow) var(--binder-motion-ease-standard),
     color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
 }
-.b-link:hover {
-  background-size: 0 var(--binder-link-underline-width);
+.link:is(:hover, :focus-visible) {
+  background-size: 100% var(--binder-link-underline-width);
   color: var(--binder-color-link-hover);
 }
-.b-link:active {
+.link:active {
   color: var(--binder-color-link-active);
 }
-.b-link:focus-visible {
+.link:focus-visible {
   outline: var(--binder-focus-outline-width) solid var(--binder-color-accent);
   outline-offset: 2px;
 }
 
-.b-title {
+.title {
   position: relative;
-  padding-top: calc(0.066em + 0.198em);
-  font-weight: var(--binder-weight-strong);
+  padding-top: max(0px, 0.1em + 1em / 3 + 1cap - 1em - (1lh - 1.33em) / 2);
 }
-.b-title::before {
+.title::before {
   position: absolute;
-  top: 0;
+  top: max(0px, (1lh - 1.33em) / 2 + 1em - 1cap - 0.1em - 1em / 3);
   left: 0;
-  width: 1.75em;
-  height: 0.066em;
-  min-height: 2px;
+  width: 3ch;
+  height: 0.1em;
   background: var(--binder-color-accent);
   content: '';
 }
 
-.b-section {
-  padding-block: var(--binder-space-section-small-mobile);
-}
-@media (min-width: 768px) {
-  .b-section {
-    padding-block: var(--binder-space-section-small);
-  }
-}
-.b-section-muted {
-  background: var(--binder-color-surface-muted);
-}
-
-.b-quote {
+.quote {
   margin: 0;
   padding: 0;
   border: 0;
@@ -71,50 +64,50 @@
   font-weight: var(--binder-weight-regular);
   line-height: 1.35;
 }
-.b-quote footer {
+.quote footer {
   margin-top: 0.75rem;
   color: var(--binder-color-text-muted);
   font-family: var(--binder-font-sans);
   font-size: var(--binder-size-text-md);
   font-style: normal;
 }
-.b-quote footer strong {
+.quote footer strong {
   color: var(--binder-color-text);
   font-weight: var(--binder-weight-strong);
 }
 
-.b-alert {
+.alert {
   --_c: light-dark(#1e4f8a, #9cc3f0);
   --_bg: light-dark(#eff5fc, rgb(30 79 138 / 25%));
   display: block;
   padding: 1rem 1.25rem;
-  border-left: 4px solid var(--_c);
+  border-left: 0.25rem solid var(--_c);
   border-radius: var(--binder-size-radius-sm);
   background: var(--_bg);
   color: var(--binder-color-text);
   font-size: var(--binder-size-text-md);
   line-height: 1.5;
 }
-.b-alert strong {
+.alert strong {
   color: var(--_c);
 }
-.b-alert-success {
+.alert-success {
   --_c: light-dark(#166534, #6ee7b7);
   --_bg: light-dark(#ecfdf5, rgb(16 185 129 / 14%));
 }
-.b-alert-warning {
+.alert-warning {
   --_c: light-dark(#92400e, #fcd34d);
   --_bg: light-dark(#fffbeb, rgb(217 119 6 / 16%));
 }
-.b-alert-danger {
+.alert-danger {
   --_c: var(--binder-field-error);
   --_bg: var(--binder-field-error-tint);
 }
 
-.b-surface {
+.surface {
   display: block;
   box-sizing: border-box;
-  padding: var(--b-surface-padding, 2rem);
+  padding: var(--surface-padding, 2rem);
   overflow: hidden;
   border-radius: var(--binder-size-radius-sm);
   background: var(--binder-color-surface);
@@ -122,45 +115,45 @@
   color: var(--binder-color-text);
   transition: box-shadow var(--binder-motion-duration-base) var(--binder-motion-ease-standard);
 }
-a.b-surface {
+a.surface {
   font-weight: inherit;
   text-decoration: none;
 }
-.b-surface-flat {
+.surface-flat {
   border: 1px solid var(--binder-color-border);
   border-radius: 0;
   box-shadow: none;
 }
-.b-surface-accent {
+.surface-accent {
   border-top: var(--binder-border-width-accent) solid var(--binder-color-accent);
   border-radius: 0;
   background: var(--binder-color-surface-accent);
   box-shadow: none;
 }
-.b-surface-muted {
+.surface-muted {
   background: var(--binder-color-surface-accent);
   box-shadow: none;
 }
-.b-surface-hover:hover {
+.surface-hover:hover {
   box-shadow: var(--binder-shadow-md);
 }
-.b-surface-flat.b-surface-hover:hover {
+.surface-flat.surface-hover:hover {
   border-color: var(--binder-field-border-hover);
   box-shadow: none;
 }
-.b-surface-flush {
-  --b-surface-padding: 0;
+.surface-flush {
+  --surface-padding: 0;
 }
 
-.b-shadow-sm {
+.shadow-sm {
   box-shadow: var(--binder-shadow-sm);
 }
-.b-shadow-md {
+.shadow-md {
   box-shadow: var(--binder-shadow-md);
 }
-.b-shadow-lg {
+.shadow-lg {
   box-shadow: var(--binder-shadow-lg);
 }
-.b-shadow-xl {
+.shadow-xl {
   box-shadow: var(--binder-shadow-xl);
 }

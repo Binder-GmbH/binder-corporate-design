@@ -63,50 +63,11 @@
   --binder-size-h3: 2.1875rem;
   --binder-size-h4: 1.5625rem;
   --binder-size-h5: 1.125rem;
-  --binder-size-space-xs: 12px;
-  --binder-size-space-sm: 24px;
-  --binder-size-space-md: 48px;
-  --binder-size-space-xl: 80px;
-  --binder-size-space-xxl: 160px;
   --binder-size-radius-sm: 5px;
   --binder-size-radius-xs-button: 8px;
   --binder-size-radius-md: 10px;
   --binder-size-radius-lg: 16px;
   --binder-size-radius-pill: 999px;
-  /* layout */
-  --binder-layout-breakpoint-sm: 576px;
-  --binder-layout-breakpoint-md: 768px;
-  --binder-layout-breakpoint-lg: 992px;
-  --binder-layout-breakpoint-xl: 1200px;
-  --binder-layout-breakpoint-xxl: 1450px;
-  --binder-layout-container-sm: 540px;
-  --binder-layout-container-md: 720px;
-  --binder-layout-container-lg: 960px;
-  --binder-layout-container-xl: 1140px;
-  --binder-layout-container-xxl: 1430px;
-  --binder-layout-container-wide: 1920px;
-  --binder-layout-container-padding: 15px;
-  --binder-layout-columns: 12;
-  --binder-layout-gutter: 30px;
-  /* space */
-  --binder-space-1: 0.25rem;
-  --binder-space-2: 0.5rem;
-  --binder-space-3: 1rem;
-  --binder-space-4: 1.125rem;
-  --binder-space-5: 1.25rem;
-  --binder-space-6: 1.5rem;
-  --binder-space-7: 2rem;
-  --binder-space-8: 3rem;
-  --binder-space-section-small: 80px;
-  --binder-space-section-medium: 160px;
-  --binder-space-section-large: 200px;
-  --binder-space-section-small-mobile: 48px;
-  --binder-space-section-medium-mobile: 80px;
-  --binder-space-section-large-mobile: 160px;
-  --binder-space-heading-1: 19px;
-  --binder-space-heading-2: 25px;
-  --binder-space-heading-3: 25px;
-  --binder-space-heading-4: 12px;
   /* line-height */
   --binder-line-height-tight: 1.2;
   --binder-line-height-body: 1.4;
@@ -142,18 +103,18 @@
   --binder-field-surface-muted: light-dark(#f4f6f9, #ffffff0a);
   --binder-field-error: light-dark(#c81e1e, #ff8a8a);
   --binder-field-error-tint: light-dark(#fef2f2, #ef444424);
-  --binder-field-height: 58px;
-  --binder-field-padding-x: 14px;
+  --binder-field-height: 3.625rem;
+  --binder-field-padding-x: 0.875rem;
   --binder-field-radius: var(--binder-size-radius-md);
   --binder-field-font-size: var(--binder-size-text-md);
   /* button */
-  --binder-button-height: 52px;
-  --binder-button-height-sm: 48px;
-  --binder-button-padding-y: 12px;
-  --binder-button-padding-x: 32px;
-  --binder-button-padding-x-sm: 24px;
-  --binder-button-padding-y-xs: 5px;
-  --binder-button-padding-x-xs: 12px;
+  --binder-button-height: 3.25rem;
+  --binder-button-height-sm: 3rem;
+  --binder-button-padding-y: 0.75rem;
+  --binder-button-padding-x: 2rem;
+  --binder-button-padding-x-sm: 1.5rem;
+  --binder-button-padding-y-xs: 0.3125rem;
+  --binder-button-padding-x-xs: 0.75rem;
   --binder-button-font-size: 1.0625rem;
   --binder-button-font-size-sm: 1rem;
   --binder-button-font-size-xs: 0.9375rem;
@@ -183,16 +144,17 @@
   --binder-website-shadow-card-lg: 0px 8px 30px 0px #0000000d;
   --binder-website-shadow-target: 2px 2px 20px 0px #00000040;
   /* icon */
-  --binder-icon-size-sm: 16px;
-  --binder-icon-size-md: 20px;
-  --binder-icon-size-lg: 24px;
-  --binder-icon-size-xl: 32px;
+  --binder-icon-size-sm: 1rem;
+  --binder-icon-size-md: 1.25rem;
+  --binder-icon-size-lg: 1.5rem;
+  --binder-icon-size-xl: 2rem;
   --binder-icon-stroke: 2;
   /* motion */
   --binder-motion-duration-fast: 150ms;
   --binder-motion-duration-base: 200ms;
   --binder-motion-duration-slow: 300ms;
   --binder-motion-ease-standard: cubic-bezier(0.42, 0, 0.58, 1);
+  --binder-motion-ease-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
   --binder-motion-ease-emphasized: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* layer */
   --binder-layer-dropdown: 1000;
@@ -213,14 +175,14 @@
 
 @layer binder {
   /* Buttons, as on binder-world.com since 2026-11-24 (bdxp-typo3 components/_buttons.scss).
-     <button class="b-btn">         primary, BINDER Red with a light gradient (btn-primary)
-     b-btn-outline                  red edge and text, light red on hover (btn-outline-primary);
+     <button class="button">         primary, BINDER Red with a light gradient (btn-primary)
+     button-outline                  red edge and text, light red on hover (btn-outline-primary);
                                     white in a dark context
-     b-btn-outline-dark             dark edge and text (btn-outline-dark); white in a dark context
-     b-btn-link                     text that acts, the line runs back on hover
-     b-btn-arrow / b-btn-arrow-back the arrow after or before the text, as strong as the letters
-     b-btn-sm, b-btn-xs             smaller; b-btn-block fills the width */
-  .b-btn {
+     button-outline-dark             dark edge and text (btn-outline-dark); white in a dark context
+     button-link                     text that acts, the line runs back on hover
+     button-arrow / button-arrow-back the arrow after or before the text, as strong as the letters
+     button-sm, button-xs             smaller; button-block fills the width */
+  .button {
     --_bg: var(--binder-color-accent);
     --_bg-hover: var(--binder-color-accent-hover);
     --_bg-active: var(--binder-color-accent-active);
@@ -264,26 +226,26 @@
       border-color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
       box-shadow var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
   }
-  .b-btn:hover {
+  .button:hover {
     border-color: var(--_border-hover);
     background-color: var(--_bg-hover);
     color: var(--_fg-hover);
   }
-  .b-btn:active {
+  .button:active {
     background-color: var(--_bg-active);
   }
-  .b-btn:focus-visible {
+  .button:focus-visible {
     outline: var(--binder-focus-outline-width) solid var(--binder-color-accent);
     outline-offset: var(--binder-focus-outline-offset);
   }
-  .b-btn:is(:disabled, .disabled, [aria-disabled='true']) {
+  .button:is(:disabled, .disabled, [aria-disabled='true']) {
     box-shadow: none;
     opacity: var(--binder-opacity-disabled);
     pointer-events: none;
   }
 
-  .b-btn-outline,
-  .b-btn-outline-dark {
+  .button-outline,
+  .button-outline-dark {
     --_bg: transparent;
     --_bg-hover: var(--binder-color-outline-tint);
     --_bg-active: var(--binder-color-outline-tint);
@@ -294,14 +256,14 @@
     --_shadow: var(--binder-button-shadow-outline);
     --_image: none;
   }
-  .b-btn-outline-dark {
+  .button-outline-dark {
     --_fg: var(--binder-color-outline-dark);
     --_fg-hover: var(--binder-color-outline-dark);
   }
 
   /* The arrow: drawn as strong as the letters next to it, a bit taller than the capitals */
-  .b-btn-arrow::after,
-  .b-btn-arrow-back::before {
+  .button-arrow::after,
+  .button-arrow-back::before {
     flex: none;
     width: 0.401em;
     height: 0.8em;
@@ -309,16 +271,16 @@
     content: '';
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40.1 80' fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 7L30.6 40 7.5 73'/%3E%3C/svg%3E") no-repeat center / contain;
   }
-  .b-btn-arrow::after {
+  .button-arrow::after {
     margin-left: 0.2em; /* with the gap of 0.5em: 0.7em as on binder-world.com */
   }
-  .b-btn-arrow-back::before {
+  .button-arrow-back::before {
     margin-right: 0.2em;
     transform: scaleX(-1);
   }
 
   /* Text that acts: underlined, the line runs back on hover */
-  .b-btn-link {
+  .button-link {
     min-height: 0;
     padding: 0;
     border: 0;
@@ -331,42 +293,42 @@
       background-size var(--binder-motion-duration-slow) var(--binder-motion-ease-standard),
       color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
   }
-  .b-btn-link:hover {
+  .button-link:hover {
     background-color: transparent;
     background-size: 0 var(--binder-link-underline-width);
     color: var(--binder-color-link-hover);
   }
-  .b-btn-link:active {
+  .button-link:active {
     background-color: transparent;
     color: var(--binder-color-link-active);
   }
 
-  .b-btn-sm {
+  .button-sm {
     min-height: var(--binder-button-height-sm);
     padding-inline: var(--binder-button-padding-x-sm);
     font-size: var(--binder-button-font-size-sm);
   }
-  .b-btn-xs {
+  .button-xs {
     min-height: 0;
     padding: var(--binder-button-padding-y-xs) var(--binder-button-padding-x-xs);
     border-radius: var(--binder-button-radius-xs);
     font-size: var(--binder-button-font-size-xs);
   }
-  .b-btn-block {
+  .button-block {
     display: flex;
     width: 100%;
   }
 
-  /* Small screens: the smaller size, as binder-world.com does below md */
-  @media (max-width: 767.98px) {
-    .b-btn:not(.b-btn-xs, .b-btn-link) {
+  /* Small screens (below Tailwind md, 48rem): the smaller size, as binder-world.com */
+  @media (width < 48rem) {
+    .button:not(.button-xs, .button-link) {
       min-height: var(--binder-button-height-sm);
       padding-inline: var(--binder-button-padding-x-sm);
       font-size: var(--binder-button-font-size-sm);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .b-btn {
+    .button {
       transition: none;
     }
   }
@@ -375,27 +337,27 @@
      the field and moves to its top edge as soon as there is a value or the field has the focus.
      Pure CSS, the same technique as Bootstrap's form-floating:
 
-       <div class="b-field">
-         <input class="b-input" id="city" name="city" placeholder=" ">   (placeholder=" " is needed)
-         <label for="city">City <span class="b-required">*</span></label>
+       <div class="field">
+         <input class="input" id="city" name="city" placeholder=" ">   (placeholder=" " is needed)
+         <label for="city">City <span class="required">*</span></label>
        </div>
-       <p class="b-help">…</p>  or  <p class="b-error">…</p>
+       <p class="help">…</p>  or  <p class="error">…</p>
 
-     Select: <select class="b-select">, its label always sits at the top. Textarea: b-textarea.
-     Invalid: aria-invalid="true". Choices: <label class="b-check"><input type="checkbox"> Text</label>
-     (also radio), b-switch for on and off.
-     Layout: b-form (fields one below the other), b-row (side by side), b-actions (buttons). */
-  .b-form {
+     Select: <select class="select">, its label always sits at the top. Textarea: textarea.
+     Invalid: aria-invalid="true". Choices: <label class="check"><input type="checkbox"> Text</label>
+     (also radio), switch for on and off.
+     Layout: form (fields one below the other), row (side by side), actions (buttons). */
+  .form {
     display: grid;
     align-content: start;
     gap: 1rem;
   }
-  .b-row {
+  .row {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
     gap: 1rem;
   }
-  .b-actions {
+  .actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -403,20 +365,20 @@
     margin-top: 0.5rem;
   }
 
-  .b-field {
+  .field {
     position: relative;
     min-width: 0;
   }
 
-  .b-input,
-  .b-select,
-  .b-textarea {
+  .input,
+  .select,
+  .textarea {
     display: block;
     box-sizing: border-box;
     width: 100%;
     height: var(--binder-field-height);
     margin: 0;
-    padding: 24px var(--binder-field-padding-x) 8px;
+    padding: 1.5rem var(--binder-field-padding-x) 0.5rem;
     border: 1px solid var(--binder-field-border);
     border-radius: var(--binder-field-radius);
     background-color: var(--binder-field-surface);
@@ -429,12 +391,12 @@
       border-color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
       box-shadow var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
   }
-  .b-textarea {
+  .textarea {
     height: auto;
     min-height: 8rem;
     resize: vertical;
   }
-  .b-select {
+  .select {
     padding-right: 2.75rem;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
     background-position: right var(--binder-field-padding-x) center;
@@ -442,35 +404,35 @@
     background-size: 1.125rem;
     cursor: pointer;
   }
-  .b-input::placeholder,
-  .b-textarea::placeholder {
+  .input::placeholder,
+  .textarea::placeholder {
     color: transparent;
   }
-  :is(.b-input, .b-select, .b-textarea):hover {
+  :is(.input, .select, .textarea):hover {
     border-color: var(--binder-field-border-hover);
   }
-  :is(.b-input, .b-select, .b-textarea):focus {
+  :is(.input, .select, .textarea):focus {
     border-color: var(--binder-color-accent);
     outline: 0;
     box-shadow: 0 0 0 var(--binder-focus-ring-width) var(--binder-color-accent-ring);
   }
-  :is(.b-input, .b-select, .b-textarea)[aria-invalid='true'] {
+  :is(.input, .select, .textarea)[aria-invalid='true'] {
     border-color: var(--binder-field-error);
   }
-  :is(.b-input, .b-select, .b-textarea):disabled {
+  :is(.input, .select, .textarea):disabled {
     background-color: var(--binder-field-surface-muted);
     color: var(--binder-field-muted);
     cursor: not-allowed;
   }
 
   /* The label: inside the field, moves up and shrinks with a value or the focus */
-  .b-field > label {
+  .field > label {
     position: absolute;
     top: 0;
     left: 0;
     box-sizing: border-box;
     max-width: 100%;
-    padding: 16px var(--binder-field-padding-x);
+    padding: 1rem var(--binder-field-padding-x);
     overflow: hidden;
     border: 1px solid transparent;
     color: var(--binder-field-muted);
@@ -484,48 +446,48 @@
       transform var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
       color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
   }
-  .b-field > :is(.b-input, .b-textarea):is(:focus, :not(:placeholder-shown)) ~ label,
-  .b-field > .b-select ~ label {
-    transform: scale(0.75) translate(4.5px, -12px);
+  .field > :is(.input, .textarea):is(:focus, :not(:placeholder-shown)) ~ label,
+  .field > .select ~ label {
+    transform: scale(0.75) translate(0.28125rem, -0.75rem);
   }
-  .b-field > :is(.b-input, .b-select, .b-textarea):focus ~ label {
+  .field > :is(.input, .select, .textarea):focus ~ label {
     color: var(--binder-color-accent);
   }
-  .b-field > [aria-invalid='true'] ~ label {
+  .field > [aria-invalid='true'] ~ label {
     color: var(--binder-field-error);
   }
-  .b-required {
+  .required {
     color: var(--binder-color-accent);
   }
-  .b-help,
-  .b-error {
+  .help,
+  .error {
     margin: 0.375rem 0 0 var(--binder-field-padding-x);
     font-size: var(--binder-size-text-sm);
     line-height: 1.4;
   }
-  .b-help {
+  .help {
     color: var(--binder-field-muted);
   }
-  .b-error {
+  .error {
     color: var(--binder-field-error);
     font-weight: var(--binder-weight-semibold);
   }
 
   /* Checkbox and radio: 20 px, rounded 5 px, red when checked */
-  .b-check {
+  .check {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: 0.625rem;
     color: var(--binder-field-text);
     font-size: var(--binder-field-font-size);
     line-height: 1.4;
     cursor: pointer;
   }
-  .b-check input {
+  .check input {
     flex: none;
     box-sizing: border-box;
-    width: 20px;
-    height: 20px;
+    width: 1.25rem;
+    height: 1.25rem;
     margin: 1px 0 0;
     border: 1px solid var(--binder-field-border-hover);
     border-radius: var(--binder-size-radius-sm);
@@ -533,45 +495,45 @@
     appearance: none;
     cursor: pointer;
   }
-  .b-check input[type='radio'] {
+  .check input[type='radio'] {
     border-radius: 50%;
   }
-  .b-check input:checked {
+  .check input:checked {
     border-color: var(--binder-color-accent);
     background-color: var(--binder-color-accent);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3E%3C/svg%3E");
   }
-  .b-check input[type='radio']:checked {
+  .check input[type='radio']:checked {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 16 16'%3E%3Ccircle r='3' fill='white'/%3E%3C/svg%3E");
   }
-  .b-check input:focus-visible {
+  .check input:focus-visible {
     border-color: var(--binder-color-accent);
     outline: 0;
     box-shadow: 0 0 0 var(--binder-focus-ring-width) var(--binder-color-accent-ring);
   }
-  .b-check input:disabled {
+  .check input:disabled {
     opacity: var(--binder-opacity-disabled);
     cursor: not-allowed;
   }
-  .b-check small {
+  .check small {
     display: block;
     color: var(--binder-field-muted);
     font-size: var(--binder-size-text-sm);
   }
 
-  /* On and off: <label class="b-switch"><input type="checkbox" role="switch"> Text</label> */
-  .b-switch {
+  /* On and off: <label class="switch"><input type="checkbox" role="switch"> Text</label> */
+  .switch {
     display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 0.75rem;
     color: var(--binder-field-text);
     cursor: pointer;
   }
-  .b-switch input {
+  .switch input {
     position: relative;
     flex: none;
-    width: 44px;
-    height: 24px;
+    width: 2.75rem;
+    height: 1.5rem;
     margin: 0;
     border-radius: var(--binder-size-radius-pill);
     background: var(--binder-field-border);
@@ -579,30 +541,30 @@
     cursor: pointer;
     transition: background-color var(--binder-motion-duration-base) var(--binder-motion-ease-standard);
   }
-  .b-switch input::after {
+  .switch input::after {
     position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 18px;
-    height: 18px;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 1.125rem;
+    height: 1.125rem;
     border-radius: 50%;
     background: var(--binder-white);
     box-shadow: 0 1px 2px rgb(16 24 40 / 20%);
     content: '';
     transition: transform var(--binder-motion-duration-base) var(--binder-motion-ease-standard);
   }
-  .b-switch input:checked {
+  .switch input:checked {
     background: var(--binder-color-accent);
   }
-  .b-switch input:checked::after {
-    transform: translateX(20px);
+  .switch input:checked::after {
+    transform: translateX(1.25rem);
   }
-  .b-switch input:focus-visible {
+  .switch input:focus-visible {
     outline: 0;
     box-shadow: 0 0 0 var(--binder-focus-ring-width) var(--binder-color-accent-ring);
   }
 
-  .b-fieldset {
+  .fieldset {
     display: grid;
     gap: 1rem;
     min-width: 0;
@@ -610,7 +572,7 @@
     padding: 0;
     border: 0;
   }
-  .b-legend {
+  .legend {
     float: left; /* lets the fieldset's gap apply below the legend */
     width: 100%;
     margin: 0;
@@ -621,32 +583,39 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .b-field > label,
-    .b-input,
-    .b-select,
-    .b-textarea,
-    .b-switch input,
-    .b-switch input::after {
+    .field > label,
+    .input,
+    .select,
+    .textarea,
+    .switch input,
+    .switch input::after {
       transition: none;
     }
   }
 
-  /* Links, headings, sections, notices, tags, cards.
-     b-link       a link in running text: red, 2 px line that runs back on hover
-     b-title      a heading with the red line above it (design-principles.md: 0.1 × X thick,
-                  first three letters long, 0.3 × X above the title; X = cap height ≈ 0.66 em)
-     b-section    a full-width band: white, or b-section-muted (grey)
-     b-quote      a quotation in Source Serif 4 italic (typography.md: quotations only)
-     b-surface    a ground for any box: white, rounded 5 px, raised with a defined shadow.
+  /* Links, headings, quotes, notices, surfaces.
+     link       a link in text (binder-world.com .link/.more): no line at rest, on hover a 2 px
+                  line grows in from the left (300 ms)
+     title      a heading with the red line above it (design-principles.md): 0.1 em thick,
+                  one third of an em above the top of the capitals, flush left, 3ch long
+                  (three characters of the heading's font, the width of three letters). It
+                  scales with the heading. No markup, no script.
+                  Where the capitals start: Source Sans 3 has its ascent at 1 em and its descent
+                  at 0.33 em, so in a line of height 1lh they start (1lh - 1.33em) / 2 + 1em - 1cap
+                  below the top. If the line would leave the box there, the heading gets the
+                  missing space as padding.
+     quote      a quotation in Source Serif 4 italic (typography.md: quotations only)
+     surface    a ground for any box: white, rounded 5 px, raised with a defined shadow.
                   What goes inside is up to the project. Variants:
-                  b-surface-flat    white with a grey edge, square (product slider)
-                  b-surface-accent  grey, square, a red line on top (card grid)
-                  b-surface-muted   grey, no line
-                  b-surface-hover   lifts on hover (for a surface that is a link)
-                  b-surface-flush   no inner space (an image up to the edges)
-     b-shadow-{sm,md,lg,xl}  the shadow scale on anything (as Tailwind's shadow-sm … shadow-xl) */
-  .b-link {
-    background: linear-gradient(currentcolor, currentcolor) 0 100% / 100% var(--binder-link-underline-width) no-repeat;
+                  surface-flat    white with a grey edge, square (product slider)
+                  surface-accent  grey, square, a red line on top (card grid)
+                  surface-muted   grey, no line
+                  surface-hover   lifts on hover (for a surface that is a link)
+                  surface-flush   no inner space (an image up to the edges)
+     shadow-{sm,md,lg,xl}  the shadow scale on anything (as Tailwind's shadow-sm … shadow-xl)
+     Sections, spacing and grid: Tailwind (py-20, bg-surface-muted, grid-cols-12 …). */
+  .link {
+    background: linear-gradient(currentcolor, currentcolor) 0 100% / 0 var(--binder-link-underline-width) no-repeat;
     color: var(--binder-color-link);
     font-weight: var(--binder-link-font-weight);
     text-decoration: none;
@@ -654,47 +623,33 @@
       background-size var(--binder-motion-duration-slow) var(--binder-motion-ease-standard),
       color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
   }
-  .b-link:hover {
-    background-size: 0 var(--binder-link-underline-width);
+  .link:is(:hover, :focus-visible) {
+    background-size: 100% var(--binder-link-underline-width);
     color: var(--binder-color-link-hover);
   }
-  .b-link:active {
+  .link:active {
     color: var(--binder-color-link-active);
   }
-  .b-link:focus-visible {
+  .link:focus-visible {
     outline: var(--binder-focus-outline-width) solid var(--binder-color-accent);
     outline-offset: 2px;
   }
 
-  .b-title {
+  .title {
     position: relative;
-    padding-top: calc(0.066em + 0.198em);
-    font-weight: var(--binder-weight-strong);
+    padding-top: max(0px, 0.1em + 1em / 3 + 1cap - 1em - (1lh - 1.33em) / 2);
   }
-  .b-title::before {
+  .title::before {
     position: absolute;
-    top: 0;
+    top: max(0px, (1lh - 1.33em) / 2 + 1em - 1cap - 0.1em - 1em / 3);
     left: 0;
-    width: 1.75em;
-    height: 0.066em;
-    min-height: 2px;
+    width: 3ch;
+    height: 0.1em;
     background: var(--binder-color-accent);
     content: '';
   }
 
-  .b-section {
-    padding-block: var(--binder-space-section-small-mobile);
-  }
-  @media (min-width: 768px) {
-    .b-section {
-      padding-block: var(--binder-space-section-small);
-    }
-  }
-  .b-section-muted {
-    background: var(--binder-color-surface-muted);
-  }
-
-  .b-quote {
+  .quote {
     margin: 0;
     padding: 0;
     border: 0;
@@ -704,50 +659,50 @@
     font-weight: var(--binder-weight-regular);
     line-height: 1.35;
   }
-  .b-quote footer {
+  .quote footer {
     margin-top: 0.75rem;
     color: var(--binder-color-text-muted);
     font-family: var(--binder-font-sans);
     font-size: var(--binder-size-text-md);
     font-style: normal;
   }
-  .b-quote footer strong {
+  .quote footer strong {
     color: var(--binder-color-text);
     font-weight: var(--binder-weight-strong);
   }
 
-  .b-alert {
+  .alert {
     --_c: light-dark(#1e4f8a, #9cc3f0);
     --_bg: light-dark(#eff5fc, rgb(30 79 138 / 25%));
     display: block;
     padding: 1rem 1.25rem;
-    border-left: 4px solid var(--_c);
+    border-left: 0.25rem solid var(--_c);
     border-radius: var(--binder-size-radius-sm);
     background: var(--_bg);
     color: var(--binder-color-text);
     font-size: var(--binder-size-text-md);
     line-height: 1.5;
   }
-  .b-alert strong {
+  .alert strong {
     color: var(--_c);
   }
-  .b-alert-success {
+  .alert-success {
     --_c: light-dark(#166534, #6ee7b7);
     --_bg: light-dark(#ecfdf5, rgb(16 185 129 / 14%));
   }
-  .b-alert-warning {
+  .alert-warning {
     --_c: light-dark(#92400e, #fcd34d);
     --_bg: light-dark(#fffbeb, rgb(217 119 6 / 16%));
   }
-  .b-alert-danger {
+  .alert-danger {
     --_c: var(--binder-field-error);
     --_bg: var(--binder-field-error-tint);
   }
 
-  .b-surface {
+  .surface {
     display: block;
     box-sizing: border-box;
-    padding: var(--b-surface-padding, 2rem);
+    padding: var(--surface-padding, 2rem);
     overflow: hidden;
     border-radius: var(--binder-size-radius-sm);
     background: var(--binder-color-surface);
@@ -755,105 +710,82 @@
     color: var(--binder-color-text);
     transition: box-shadow var(--binder-motion-duration-base) var(--binder-motion-ease-standard);
   }
-  a.b-surface {
+  a.surface {
     font-weight: inherit;
     text-decoration: none;
   }
-  .b-surface-flat {
+  .surface-flat {
     border: 1px solid var(--binder-color-border);
     border-radius: 0;
     box-shadow: none;
   }
-  .b-surface-accent {
+  .surface-accent {
     border-top: var(--binder-border-width-accent) solid var(--binder-color-accent);
     border-radius: 0;
     background: var(--binder-color-surface-accent);
     box-shadow: none;
   }
-  .b-surface-muted {
+  .surface-muted {
     background: var(--binder-color-surface-accent);
     box-shadow: none;
   }
-  .b-surface-hover:hover {
+  .surface-hover:hover {
     box-shadow: var(--binder-shadow-md);
   }
-  .b-surface-flat.b-surface-hover:hover {
+  .surface-flat.surface-hover:hover {
     border-color: var(--binder-field-border-hover);
     box-shadow: none;
   }
-  .b-surface-flush {
-    --b-surface-padding: 0;
+  .surface-flush {
+    --surface-padding: 0;
   }
 
-  .b-shadow-sm {
+  .shadow-sm {
     box-shadow: var(--binder-shadow-sm);
   }
-  .b-shadow-md {
+  .shadow-md {
     box-shadow: var(--binder-shadow-md);
   }
-  .b-shadow-lg {
+  .shadow-lg {
     box-shadow: var(--binder-shadow-lg);
   }
-  .b-shadow-xl {
+  .shadow-xl {
     box-shadow: var(--binder-shadow-xl);
   }
-  /* Layout, as binder-world.com (Bootstrap grid): b-container (15 px edge, max width per
-     breakpoint), b-container-wide (1920 px), b-grid with b-col-{1..12} and per breakpoint
-     b-col-{sm,md,lg,xl,xxl}-{1..12}, 30 px gutter. Sections: b-space-{small,medium,large}
-     (80/160/200 px above and below, 48/80/160 on small screens). */
-  .b-container, .b-container-wide { box-sizing: border-box; width: 100%; margin-inline: auto;
-    padding-inline: var(--binder-layout-container-padding); }
-  .b-container-wide { max-width: var(--binder-layout-container-wide); }
-  @media (min-width: 576px) { .b-container { max-width: var(--binder-layout-container-sm); } }
-  @media (min-width: 768px) { .b-container { max-width: var(--binder-layout-container-md); } }
-  @media (min-width: 992px) { .b-container { max-width: var(--binder-layout-container-lg); } }
-  @media (min-width: 1200px) { .b-container { max-width: var(--binder-layout-container-xl); } }
-  @media (min-width: 1450px) { .b-container { max-width: var(--binder-layout-container-xxl); } }
-  .b-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--binder-layout-gutter); }
-  .b-grid > * { grid-column: 1 / -1; min-width: 0; }
-  .b-grid > .b-col-1 { grid-column: span 1; }
-  .b-grid > .b-col-2 { grid-column: span 2; }
-  .b-grid > .b-col-3 { grid-column: span 3; }
-  .b-grid > .b-col-4 { grid-column: span 4; }
-  .b-grid > .b-col-5 { grid-column: span 5; }
-  .b-grid > .b-col-6 { grid-column: span 6; }
-  .b-grid > .b-col-7 { grid-column: span 7; }
-  .b-grid > .b-col-8 { grid-column: span 8; }
-  .b-grid > .b-col-9 { grid-column: span 9; }
-  .b-grid > .b-col-10 { grid-column: span 10; }
-  .b-grid > .b-col-11 { grid-column: span 11; }
-  .b-grid > .b-col-12 { grid-column: span 12; }
-  @media (min-width: 576px) { .b-grid > .b-col-sm-1 { grid-column: span 1; } .b-grid > .b-col-sm-2 { grid-column: span 2; } .b-grid > .b-col-sm-3 { grid-column: span 3; } .b-grid > .b-col-sm-4 { grid-column: span 4; } .b-grid > .b-col-sm-5 { grid-column: span 5; } .b-grid > .b-col-sm-6 { grid-column: span 6; } .b-grid > .b-col-sm-7 { grid-column: span 7; } .b-grid > .b-col-sm-8 { grid-column: span 8; } .b-grid > .b-col-sm-9 { grid-column: span 9; } .b-grid > .b-col-sm-10 { grid-column: span 10; } .b-grid > .b-col-sm-11 { grid-column: span 11; } .b-grid > .b-col-sm-12 { grid-column: span 12; } }
-  @media (min-width: 768px) { .b-grid > .b-col-md-1 { grid-column: span 1; } .b-grid > .b-col-md-2 { grid-column: span 2; } .b-grid > .b-col-md-3 { grid-column: span 3; } .b-grid > .b-col-md-4 { grid-column: span 4; } .b-grid > .b-col-md-5 { grid-column: span 5; } .b-grid > .b-col-md-6 { grid-column: span 6; } .b-grid > .b-col-md-7 { grid-column: span 7; } .b-grid > .b-col-md-8 { grid-column: span 8; } .b-grid > .b-col-md-9 { grid-column: span 9; } .b-grid > .b-col-md-10 { grid-column: span 10; } .b-grid > .b-col-md-11 { grid-column: span 11; } .b-grid > .b-col-md-12 { grid-column: span 12; } }
-  @media (min-width: 992px) { .b-grid > .b-col-lg-1 { grid-column: span 1; } .b-grid > .b-col-lg-2 { grid-column: span 2; } .b-grid > .b-col-lg-3 { grid-column: span 3; } .b-grid > .b-col-lg-4 { grid-column: span 4; } .b-grid > .b-col-lg-5 { grid-column: span 5; } .b-grid > .b-col-lg-6 { grid-column: span 6; } .b-grid > .b-col-lg-7 { grid-column: span 7; } .b-grid > .b-col-lg-8 { grid-column: span 8; } .b-grid > .b-col-lg-9 { grid-column: span 9; } .b-grid > .b-col-lg-10 { grid-column: span 10; } .b-grid > .b-col-lg-11 { grid-column: span 11; } .b-grid > .b-col-lg-12 { grid-column: span 12; } }
-  @media (min-width: 1200px) { .b-grid > .b-col-xl-1 { grid-column: span 1; } .b-grid > .b-col-xl-2 { grid-column: span 2; } .b-grid > .b-col-xl-3 { grid-column: span 3; } .b-grid > .b-col-xl-4 { grid-column: span 4; } .b-grid > .b-col-xl-5 { grid-column: span 5; } .b-grid > .b-col-xl-6 { grid-column: span 6; } .b-grid > .b-col-xl-7 { grid-column: span 7; } .b-grid > .b-col-xl-8 { grid-column: span 8; } .b-grid > .b-col-xl-9 { grid-column: span 9; } .b-grid > .b-col-xl-10 { grid-column: span 10; } .b-grid > .b-col-xl-11 { grid-column: span 11; } .b-grid > .b-col-xl-12 { grid-column: span 12; } }
-  @media (min-width: 1450px) { .b-grid > .b-col-xxl-1 { grid-column: span 1; } .b-grid > .b-col-xxl-2 { grid-column: span 2; } .b-grid > .b-col-xxl-3 { grid-column: span 3; } .b-grid > .b-col-xxl-4 { grid-column: span 4; } .b-grid > .b-col-xxl-5 { grid-column: span 5; } .b-grid > .b-col-xxl-6 { grid-column: span 6; } .b-grid > .b-col-xxl-7 { grid-column: span 7; } .b-grid > .b-col-xxl-8 { grid-column: span 8; } .b-grid > .b-col-xxl-9 { grid-column: span 9; } .b-grid > .b-col-xxl-10 { grid-column: span 10; } .b-grid > .b-col-xxl-11 { grid-column: span 11; } .b-grid > .b-col-xxl-12 { grid-column: span 12; } }
-  .b-space-small { padding-block: var(--binder-space-section-small-mobile); }
-  .b-space-medium { padding-block: var(--binder-space-section-medium-mobile); }
-  .b-space-large { padding-block: var(--binder-space-section-large-mobile); }
-  @media (min-width: 768px) { .b-space-small { padding-block: var(--binder-space-section-small); } .b-space-medium { padding-block: var(--binder-space-section-medium); } .b-space-large { padding-block: var(--binder-space-section-large); } }
-  .b-stack { display: flex; flex-direction: column; gap: var(--b-stack-gap, var(--binder-space-6)); }
-  /* Icons. Plain HTML and TYPO3: <span class="b-icon b-icon-download" aria-hidden="true"></span>
+  /* Animations: animate-pop (pop-ups, a slight overshoot), animate-fade-up and
+     animate-fade-down (showing and hiding), animate-rise (sliding up from below),
+     animate-spin (loading). */
+  @keyframes binder-pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  .animate-pop { animation: binder-pop var(--binder-motion-duration-base) var(--binder-motion-ease-back) both; }
+  @keyframes binder-fade-up { from { opacity: 0; transform: translateY(50%); } to { opacity: 1; transform: translateY(0); } }
+  .animate-fade-up { animation: binder-fade-up var(--binder-motion-duration-slow) var(--binder-motion-ease-emphasized) both; }
+  @keyframes binder-fade-down { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(50%); } }
+  .animate-fade-down { animation: binder-fade-down var(--binder-motion-duration-slow) var(--binder-motion-ease-standard) both; }
+  @keyframes binder-rise { from { opacity: 0.7; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
+  .animate-rise { animation: binder-rise var(--binder-motion-duration-slow) var(--binder-motion-ease-emphasized) both; }
+  @keyframes binder-spin { to { transform: rotate(360deg); } }
+  .animate-spin { animation: binder-spin 1s linear infinite; }
+  /* Icons. Plain HTML and TYPO3: <span class="icon icon-download" aria-hidden="true"></span>
      (the classes in binder-icons.css; the icon takes the text color). Frameworks: the Lucide package
      (lucide-react, lucide-vue-next, @lucide/astro) with the Lucide name from design/icons.json,
-     class b-icon on it. Sizes: b-icon-sm (16), default (20), b-icon-lg (24), b-icon-xl (32). */
-  .b-icon {
+     class icon on it. Sizes: icon-sm (16), default (20), icon-lg (24), icon-xl (32). */
+  .icon {
     display: inline-block;
     flex: none;
     width: var(--binder-icon-size-md);
     height: var(--binder-icon-size-md);
     vertical-align: -0.2em;
   }
-  span.b-icon {
+  span.icon {
     background-color: currentcolor;
     mask: var(--_icon) no-repeat center / contain;
   }
-  svg.b-icon {
+  svg.icon {
     stroke-width: var(--binder-icon-stroke);
   }
-  .b-icon-sm { width: var(--binder-icon-size-sm); height: var(--binder-icon-size-sm); }
-  .b-icon-lg { width: var(--binder-icon-size-lg); height: var(--binder-icon-size-lg); }
-  .b-icon-xl { width: var(--binder-icon-size-xl); height: var(--binder-icon-size-xl); }
+  .icon-sm { width: var(--binder-icon-size-sm); height: var(--binder-icon-size-sm); }
+  .icon-lg { width: var(--binder-icon-size-lg); height: var(--binder-icon-size-lg); }
+  .icon-xl { width: var(--binder-icon-size-xl); height: var(--binder-icon-size-xl); }
   @media (prefers-reduced-motion: reduce) {
     *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; }
   }

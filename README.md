@@ -21,8 +21,8 @@ partners, suppliers and integrators**.
 
 ## Design system (prototype)
 
-How BINDER looks on screen, for every web project: tokens, plain CSS components (prefix `b-`),
-light and dark, logo and icons, plus the same values for Bootstrap 5 and Tailwind 4.
+How BINDER looks on screen, for every web project: tokens, plain CSS components with plain
+names (`button`, `field`, `title` …), light and dark, logo and icons, plus the same values for Bootstrap 5 and Tailwind 4.
 
 - **See it:** [the example page](https://binder-gmbh.github.io/binder-corporate-design/design/)
 - **For agents and tools:** [llms.txt](https://binder-gmbh.github.io/binder-corporate-design/llms.txt)

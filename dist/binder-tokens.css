@@ -60,50 +60,11 @@
   --binder-size-h3: 2.1875rem;
   --binder-size-h4: 1.5625rem;
   --binder-size-h5: 1.125rem;
-  --binder-size-space-xs: 12px;
-  --binder-size-space-sm: 24px;
-  --binder-size-space-md: 48px;
-  --binder-size-space-xl: 80px;
-  --binder-size-space-xxl: 160px;
   --binder-size-radius-sm: 5px;
   --binder-size-radius-xs-button: 8px;
   --binder-size-radius-md: 10px;
   --binder-size-radius-lg: 16px;
   --binder-size-radius-pill: 999px;
-  /* layout */
-  --binder-layout-breakpoint-sm: 576px;
-  --binder-layout-breakpoint-md: 768px;
-  --binder-layout-breakpoint-lg: 992px;
-  --binder-layout-breakpoint-xl: 1200px;
-  --binder-layout-breakpoint-xxl: 1450px;
-  --binder-layout-container-sm: 540px;
-  --binder-layout-container-md: 720px;
-  --binder-layout-container-lg: 960px;
-  --binder-layout-container-xl: 1140px;
-  --binder-layout-container-xxl: 1430px;
-  --binder-layout-container-wide: 1920px;
-  --binder-layout-container-padding: 15px;
-  --binder-layout-columns: 12;
-  --binder-layout-gutter: 30px;
-  /* space */
-  --binder-space-1: 0.25rem;
-  --binder-space-2: 0.5rem;
-  --binder-space-3: 1rem;
-  --binder-space-4: 1.125rem;
-  --binder-space-5: 1.25rem;
-  --binder-space-6: 1.5rem;
-  --binder-space-7: 2rem;
-  --binder-space-8: 3rem;
-  --binder-space-section-small: 80px;
-  --binder-space-section-medium: 160px;
-  --binder-space-section-large: 200px;
-  --binder-space-section-small-mobile: 48px;
-  --binder-space-section-medium-mobile: 80px;
-  --binder-space-section-large-mobile: 160px;
-  --binder-space-heading-1: 19px;
-  --binder-space-heading-2: 25px;
-  --binder-space-heading-3: 25px;
-  --binder-space-heading-4: 12px;
   /* line-height */
   --binder-line-height-tight: 1.2;
   --binder-line-height-body: 1.4;
@@ -139,18 +100,18 @@
   --binder-field-surface-muted: light-dark(#f4f6f9, #ffffff0a);
   --binder-field-error: light-dark(#c81e1e, #ff8a8a);
   --binder-field-error-tint: light-dark(#fef2f2, #ef444424);
-  --binder-field-height: 58px;
-  --binder-field-padding-x: 14px;
+  --binder-field-height: 3.625rem;
+  --binder-field-padding-x: 0.875rem;
   --binder-field-radius: var(--binder-size-radius-md);
   --binder-field-font-size: var(--binder-size-text-md);
   /* button */
-  --binder-button-height: 52px;
-  --binder-button-height-sm: 48px;
-  --binder-button-padding-y: 12px;
-  --binder-button-padding-x: 32px;
-  --binder-button-padding-x-sm: 24px;
-  --binder-button-padding-y-xs: 5px;
-  --binder-button-padding-x-xs: 12px;
+  --binder-button-height: 3.25rem;
+  --binder-button-height-sm: 3rem;
+  --binder-button-padding-y: 0.75rem;
+  --binder-button-padding-x: 2rem;
+  --binder-button-padding-x-sm: 1.5rem;
+  --binder-button-padding-y-xs: 0.3125rem;
+  --binder-button-padding-x-xs: 0.75rem;
   --binder-button-font-size: 1.0625rem;
   --binder-button-font-size-sm: 1rem;
   --binder-button-font-size-xs: 0.9375rem;
@@ -180,16 +141,17 @@
   --binder-website-shadow-card-lg: 0px 8px 30px 0px #0000000d;
   --binder-website-shadow-target: 2px 2px 20px 0px #00000040;
   /* icon */
-  --binder-icon-size-sm: 16px;
-  --binder-icon-size-md: 20px;
-  --binder-icon-size-lg: 24px;
-  --binder-icon-size-xl: 32px;
+  --binder-icon-size-sm: 1rem;
+  --binder-icon-size-md: 1.25rem;
+  --binder-icon-size-lg: 1.5rem;
+  --binder-icon-size-xl: 2rem;
   --binder-icon-stroke: 2;
   /* motion */
   --binder-motion-duration-fast: 150ms;
   --binder-motion-duration-base: 200ms;
   --binder-motion-duration-slow: 300ms;
   --binder-motion-ease-standard: cubic-bezier(0.42, 0, 0.58, 1);
+  --binder-motion-ease-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
   --binder-motion-ease-emphasized: cubic-bezier(0.2, 0.7, 0.2, 1);
   /* layer */
   --binder-layer-dropdown: 1000;

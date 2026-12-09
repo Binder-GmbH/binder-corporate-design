@@ -1,9 +1,10 @@
 # BINDER Design System
 
-> How BINDER GmbH looks on screen: colors, type, spacing, buttons, links, form fields, surfaces,
-> shadows, notices and the logo, in light and dark. Plain CSS with the prefix `b-`, plus the same
-> values for Bootstrap 5 and Tailwind 4. Use it for every BINDER web project: binder-world.com,
-> the myBINDER portal, BINDER Forms, internal tools. Status: prototype.
+> How BINDER GmbH looks on screen: colors, type, buttons, links, form fields, surfaces, shadows,
+> motion, icons and the logo, in light and dark. Built for Tailwind 4, the standard of every
+> BINDER web project (Bootstrap is being retired). The components are plain CSS with plain
+> names (`button`, `field`, `title` …), so they also work without Tailwind. Spacing, grid,
+> containers and breakpoints are Tailwind's own. Status: prototype.
 
 Everything comes from one source, `design/tokens.json` (Design Tokens Community Group format),
 and the corporate palette in `tokens/colors.json`. `python3 tools/build_design.py` generates the
@@ -16,22 +17,27 @@ tokens.
 - [binder-tokens.css](design/binder-tokens.css): the CSS variables only (`--binder-*`).
 - [binder-base.css](design/binder-base.css): optional defaults for bare elements (body, headings, links).
 - [binder-logo.css](design/binder-logo.css): the logo as classes.
-- [binder-icons.css](design/binder-icons.css): the icon vocabulary as classes (`b-icon-download` …).
-- [binder-bootstrap.scss](design/binder-bootstrap.scss): Bootstrap 5 variables; import before Bootstrap.
-- [binder-tailwind.css](design/binder-tailwind.css): Tailwind 4 `@theme`; import after `tailwindcss`.
+- [binder-icons.css](design/binder-icons.css): the icon vocabulary as classes (`icon-download` …).
+- [binder-tailwind.css](design/binder-tailwind.css): Tailwind 4 `@theme` (the main output); import after `tailwindcss`.
+- [binder-bootstrap.scss](design/binder-bootstrap.scss): Bootstrap 5 variables, only for binder-world.com until it moves to Tailwind.
 - [Example page](design/index.html): every component, in light and dark. Copy markup from here.
 
 ## Use
 
-Plain HTML: `<link rel="stylesheet" href="binder.css">`. Components sit in the CSS layer
-`binder`; a project's own unlayered CSS always wins.
+Tailwind (the standard): declare the layer order so utilities win over the components, then
+`@import "tailwindcss"; @import "@binder-gmbh/design/tailwind.css"; @import "@binder-gmbh/design/binder.css"; @import "@binder-gmbh/design/icons.css";`
+(order line: `@layer theme, base, binder-base, binder, components, utilities;`). The theme gives
+Tailwind the BINDER values: `bg-accent`, `text-text-muted`, `bg-surface-muted`, `rounded-field`,
+`shadow-sm…xl`, `ease-standard`, `ease-back`, `animate-pop`, `animate-fade-up` …
 
-Bootstrap (binder-world.com): `@import "binder-bootstrap"; @import "bootstrap/scss/bootstrap";`.
-The existing markup (`btn-primary`, `form-control`, `form-floating`) takes the BINDER values.
+Spacing, grid, containers, breakpoints: Tailwind's own, nothing BINDER-specific. Spacing in
+0.25 rem steps (`p-4` 1 rem, `py-20` 5 rem, `py-40` 10 rem), grid `grid-cols-12`, breakpoints
+`sm` 40 rem, `md` 48 rem, `lg` 64 rem, `xl` 80 rem, `2xl` 96 rem. Use rem, not px, for sizes.
 
-Tailwind (portal, hub): `@import "tailwindcss"; @import "binder-tailwind.css"; @import "binder.css";`.
-Then `bg-accent`, `text-text-muted`, `rounded-field`, `shadow-sm` … carry the BINDER values.
-Declare the layer order first so utilities win: `@layer theme, base, binder-base, binder, components, utilities;`.
+Without Tailwind: `<link rel="stylesheet" href="binder.css">` (+ binder-icons.css, binder-logo.css).
+
+Bootstrap (binder-world.com today, transition only): `@import "@binder-gmbh/design/bootstrap";`
+before Bootstrap; `btn-primary`, `form-control`, `form-floating` take the BINDER values.
 
 ## Light and dark
 
@@ -48,73 +54,74 @@ else is needed.
 - By purpose (use these in components): `--binder-color-text`, `-text-muted`, `-background`,
   `-surface`, `-surface-muted`, `-surface-accent`, `-border`, `-accent`, `-accent-hover`,
   `-link`, `-link-hover`, `-outline`.
-- Fields: `--binder-field-text`, `-muted`, `-border`, `-border-hover`, `-error`, `-height` (58px), `-radius` (10px).
-- Buttons: `--binder-button-*` (height 52px, padding 12/32px, 17px, weight 650, radius 10px).
+- Fields: `--binder-field-text`, `-muted`, `-border`, `-border-hover`, `-error`, `-height` (3.625rem), `-radius` (10px).
+- Buttons: `--binder-button-*` (height 3.25rem, padding 0.75/2rem, 17px type, weight 650, radius 10px).
 - Type: `--binder-font-sans` (Source Sans 3), `--binder-font-serif` (Source Serif 4, quotations
   only), `--binder-size-h1…h5` (55/40/35/25/18px), `--binder-size-text-body` (18px).
 - Shadows: `--binder-shadow-sm`, `-md`, `-lg`, `-xl` (as Tailwind). sm for surfaces at rest, md on
   hover, lg for dropdowns and sticky bars, xl for dialogs.
-- Icons: `--binder-icon-size-sm|md|lg|xl` (16/20/24/32px), stroke 2.
-- Motion: `--binder-motion-duration-fast|base|slow` (150/200/300ms), `--binder-motion-ease-standard`,
-  `--binder-motion-ease-emphasized`. fast for colors (buttons, fields, links), base for shadows and
-  small movements, slow for larger ones. prefers-reduced-motion turns transitions off.
+- Icons: `--binder-icon-size-sm|md|lg|xl` (1/1.25/1.5/2rem), stroke 2.
+- Motion (as binder-world.com): `--binder-motion-duration-fast` 150ms (colors of buttons and
+  fields), `-base` 200ms (shadows, pop-ups, switch), `-slow` 300ms (link lines);
+  `--binder-motion-ease-standard` (ease-in-out), `-ease-back` (pop-ups, slight overshoot),
+  `-ease-emphasized` (sliding in). Animations: `animate-pop`, `animate-fade-up`,
+  `animate-fade-down`, `animate-rise`, `animate-spin` (Tailwind: `animate-pop` …).
+  prefers-reduced-motion turns motion off.
 - Layers (z-index, as Bootstrap): `--binder-layer-dropdown` 1000, `-sticky` 1020, `-fixed` 1030,
   `-backdrop` 1050, `-dialog` 1055, `-popover` 1070, `-tooltip` 1080, `-toast` 1090.
 - Lines and transparency: `--binder-border-width` (1px), `-strong` (2px), `-accent` (3px);
   `--binder-opacity-disabled` (0.4).
-- Layout: breakpoints 576/768/992/1200/1450px, containers 540/720/960/1140/1430px, gutter 30px,
-  `--binder-space-1…8` (4px to 48px), section spacing `--binder-space-section-small|medium|large`
-  (80/160/200px, 48/80/160px on small screens).
 
 ## Components
 
-Buttons: `<a class="b-btn" href="…">` is the primary button (BINDER Red). `b-btn-outline` (red
-edge, white in dark), `b-btn-outline-dark`, `b-btn-link` (text with an underline that runs back).
-Arrow: `b-btn-arrow` (after) or `b-btn-arrow-back` (before). Sizes: `b-btn-sm`, `b-btn-xs`;
-`b-btn-block` fills the width.
+Buttons: `<a class="button" href="…">` is the primary button (BINDER Red). `button-outline` (red
+edge, white in dark), `button-outline-dark`, `button-link` (text with an underline that runs back).
+Arrow: `button-arrow` (after) or `button-arrow-back` (before). Sizes: `button-sm`, `button-xs`;
+`button-block` fills the width.
 
 Form field, always with a floating label; `placeholder=" "` is required:
 
 ```html
-<div class="b-field">
-  <input class="b-input" id="city" name="city" placeholder=" ">
-  <label for="city">City <span class="b-required">*</span></label>
+<div class="field">
+  <input class="input" id="city" name="city" placeholder=" ">
+  <label for="city">City <span class="required">*</span></label>
 </div>
-<p class="b-help">…</p> or <p class="b-error">…</p>
+<p class="help">…</p> or <p class="error">…</p>
 ```
 
-`b-select` and `b-textarea` work the same. Invalid: `aria-invalid="true"`. Choices:
-`<label class="b-check"><input type="checkbox"> Text</label>` (also radio), on/off:
-`<label class="b-switch"><input type="checkbox" role="switch"> Text</label>`.
-Layout: `b-form` (fields below each other), `b-row` (side by side), `b-fieldset` + `b-legend`,
-`b-actions` (buttons).
+`select` and `textarea` work the same. Invalid: `aria-invalid="true"`. Choices:
+`<label class="check"><input type="checkbox"> Text</label>` (also radio), on/off:
+`<label class="switch"><input type="checkbox" role="switch"> Text</label>`.
+Layout: `form` (fields below each other), `row` (side by side), `fieldset` + `legend`,
+`actions` (buttons).
 
-Surfaces (grounds for any box, content is up to the project): `b-surface` (white, 5px, shadow-sm),
-`b-surface-flat` (white, grey edge, square), `b-surface-accent` (grey, square, red line on top),
-`b-surface-muted` (grey). Modifiers: `b-surface-hover` (lifts on hover), `b-surface-flush` (no
-inner space). Shadows on anything: `b-shadow-sm|md|lg|xl`.
+Surfaces (grounds for any box, content is up to the project): `surface` (white, 5px, shadow-sm),
+`surface-flat` (white, grey edge, square), `surface-accent` (grey, square, red line on top),
+`surface-muted` (grey). Modifiers: `surface-hover` (lifts on hover), `surface-flush` (no
+inner space). Shadows on anything: `shadow-sm|md|lg|xl`.
 
-Text: `b-link` (link in running text), `b-title` (heading with the red line above it),
-`b-quote` (quotation in Source Serif 4 italic). Notices: `b-alert`, `b-alert-success`,
-`b-alert-warning`, `b-alert-danger`.
+Text: `link` (link in text: no line at rest, on hover a 2 px line grows in from the left),
+`title` (heading with the red line above it), `quote` (quotation in Source Serif 4 italic).
+Notices:
+`alert`, `alert-success`, `alert-warning`, `alert-danger`.
 
-Layout: `b-container`, `b-container-wide`, `b-grid` with `b-col-{1…12}` and
-`b-col-{sm|md|lg|xl|xxl}-{1…12}`, sections `b-section` / `b-section-muted`,
-spacing `b-space-small|medium|large`.
+The red line above a heading follows the Corporate Design Manual: 0.1 × the font size thick,
+one third of the font size above the capitals, flush left, as long as three letters (3ch). It
+scales with the heading. Plain markup, nothing else: `<h2 class="title">Products</h2>`.
 
 Icons: one icon per purpose, all from Lucide (lucide.dev), defined in `design/icons.json`.
-Plain HTML and TYPO3: `<span class="b-icon b-icon-download" aria-hidden="true"></span>` (needs
+Plain HTML and TYPO3: `<span class="icon icon-download" aria-hidden="true"></span>` (needs
 binder-icons.css). Astro, Vue, React: the Lucide package (`@lucide/astro`, `lucide-vue-next`,
-`lucide-react`) with the Lucide name from icons.json and class `b-icon`. Sizes `b-icon-sm`,
-default, `b-icon-lg`, `b-icon-xl`; the icon takes the text color. Purposes, e.g.: next, back,
+`lucide-react`) with the Lucide name from icons.json and class `icon`. Sizes `icon-sm`,
+default, `icon-lg`, `icon-xl`; the icon takes the text color. Purposes, e.g.: next, back,
 external, expand, close, download, upload, search, add, delete, edit, print, link, view, compare,
 favorite, info, success, warning, error, help, document, calendar, location, world, user,
 company, mail, phone, support, device, lab, service, calibration, temperature, humidity. In a
-button: `<a class="b-btn"><span class="b-icon b-icon-download" aria-hidden="true"></span>Data sheet</a>`.
+button: `<a class="button"><span class="icon icon-download" aria-hidden="true"></span>Data sheet</a>`.
 
-Logo: `<span class="b-logo" role="img" aria-label="BINDER"></span>`, height with
-`--b-logo-height`. Variants `b-logo-black`, `b-logo-white`, `b-logo-white-claim`,
-`b-logo-red-white-claim`, `b-logo-symbol`. In dark the logo in color turns to red symbol with
+Logo: `<span class="logo" role="img" aria-label="BINDER"></span>`, height with
+`--logo-height`. Variants `logo-black`, `logo-white`, `logo-white-claim`,
+`logo-red-white-claim`, `logo-symbol`. In dark the logo in color turns to red symbol with
 white word mark, the black one to white, by itself.
 
 ## Rules
@@ -134,6 +141,7 @@ white word mark, the black one to white, by itself.
   the same icon. No other icon set, no icon font. Social media logos: Simple Icons. Product
   pictograms: BINDER's own set. An icon next to text never replaces the text, except in
   icon-only buttons, which need an aria-label.
+- Sizes in rem (spacing, heights, paddings, icons); px only for lines, shadows and small radii.
 - Do not invent components, colors or shadows. If something is missing, build it from the tokens
   in the project and say so.
 

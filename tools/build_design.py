@@ -7,8 +7,8 @@ design/tokens.json adds type, sizes, shadows and the semantic tokens on top of i
     dist/binder-tokens.css     CSS custom properties only (--binder-*)
     dist/binder.css            tokens + all components (classes b-*), in @layer binder
     dist/binder-base.css       optional element defaults (h1, a, body …), in @layer binder-base
-    dist/binder-logo.css       the logo variants as classes (b-logo …), embedded SVG
-    dist/binder-icons.css      the icon vocabulary as classes (b-icon-download …), embedded SVG
+    dist/binder-logo.css       the logo variants as classes (logo …), embedded SVG
+    dist/binder-icons.css      the icon vocabulary as classes (icon-download …), embedded SVG
     dist/icons/<purpose>.svg   the same icons as files, for inlining on the server
     dist/binder-bootstrap.scss Bootstrap 5 variables with the BINDER values (TYPO3)
     dist/binder-tailwind.css   Tailwind 4 @theme with the BINDER values
@@ -198,11 +198,11 @@ LOGOS = {
 
 def logo_css():
     out = [
-        "/* Logo: <span class=\"b-logo\" role=\"img\" aria-label=\"BINDER\"></span>.",
-        "   Height with --b-logo-height (default 2rem). Only the approved variants: in color,",
-        "   black or white (logo.md: no other recoloring). b-logo-symbol only where the full logo",
+        "/* Logo: <span class=\"logo\" role=\"img\" aria-label=\"BINDER\"></span>.",
+        "   Height with --logo-height (default 2rem). Only the approved variants: in color,",
+        "   black or white (logo.md: no other recoloring). logo-symbol only where the full logo",
         "   does not fit and stands nearby (favicon). Clear space 1.5 × symbol height. */",
-        ".b-logo { display: inline-block; height: var(--b-logo-height, 2rem); aspect-ratio: var(--_ratio);",
+        ".logo { display: inline-block; height: var(--logo-height, 2rem); aspect-ratio: var(--_ratio);",
         "  background: var(--_src) left center / contain no-repeat; vertical-align: middle; }",
     ]
     white = white_claim = None
@@ -212,7 +212,7 @@ def logo_css():
         vb = re.search(r'viewBox="([\d.\s-]+)"', svg).group(1).split()
         ratio = f"{float(vb[2]):g} / {float(vb[3]):g}"
         data = base64.b64encode(svg.encode()).decode()
-        sel = ".b-logo" + (f".b-logo{suffix}" if suffix else "")
+        sel = ".logo" + (f".logo{suffix}" if suffix else "")
         out.append(f'{sel} {{ --_ratio: {ratio}; --_src: url("data:image/svg+xml;base64,{data}"); }}')
         if suffix == "-white":
             white = data
@@ -227,9 +227,9 @@ def logo_css():
         return base64.b64encode(svg.encode()).decode()
 
     swaps = [
-        (".b-logo:not([class*='b-logo-'])", data_of("binder-logo-red-white.svg")),
-        (".b-logo.b-logo-black", white),
-        (".b-logo.b-logo-black-claim", white_claim),
+        (".logo:not([class*='logo-'])", data_of("binder-logo-red-white.svg")),
+        (".logo.logo-black", white),
+        (".logo.logo-black-claim", white_claim),
     ]
     for selector, data in swaps:
         out.append(f"[data-theme='dark'] {selector} {{ --_src: url(\"data:image/svg+xml;base64,{data}\"); }}")
@@ -274,38 +274,28 @@ def indent(css):
     return "\n".join(("  " + l) if l.strip() else l for l in css.splitlines())
 
 
-BREAKPOINTS = ["sm", "md", "lg", "xl", "xxl"]
+# Animations of binder-world.com (abstracts/_animations.scss, elements/_popup.scss), as keyframes
+# and classes (animate-*) and as Tailwind animations (animate-pop …).
+ANIMATIONS = {
+    "pop": ("from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); }",
+            "var(--binder-motion-duration-base) var(--binder-motion-ease-back) both"),
+    "fade-up": ("from { opacity: 0; transform: translateY(50%); } to { opacity: 1; transform: translateY(0); }",
+                "var(--binder-motion-duration-slow) var(--binder-motion-ease-emphasized) both"),
+    "fade-down": ("from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(50%); }",
+                  "var(--binder-motion-duration-slow) var(--binder-motion-ease-standard) both"),
+    "rise": ("from { opacity: 0.7; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); }",
+             "var(--binder-motion-duration-slow) var(--binder-motion-ease-emphasized) both"),
+    "spin": ("to { transform: rotate(360deg); }", "1s linear infinite"),
+}
 
 
-def layout_css():
-    """Container, 12-column grid and section spacing. Breakpoints are values here: media
-    queries cannot read CSS variables."""
-    bp = {b: value(f"layout.breakpoint-{b}") for b in BREAKPOINTS}
-    cols = int(FLAT["layout.columns"]["value"])
-    out = [
-        "/* Layout, as binder-world.com (Bootstrap grid): b-container (15 px edge, max width per",
-        "   breakpoint), b-container-wide (1920 px), b-grid with b-col-{1..12} and per breakpoint",
-        "   b-col-{sm,md,lg,xl,xxl}-{1..12}, 30 px gutter. Sections: b-space-{small,medium,large}",
-        "   (80/160/200 px above and below, 48/80/160 on small screens). */",
-        ".b-container, .b-container-wide { box-sizing: border-box; width: 100%; margin-inline: auto;",
-        "  padding-inline: var(--binder-layout-container-padding); }",
-        ".b-container-wide { max-width: var(--binder-layout-container-wide); }",
-    ]
-    for b in BREAKPOINTS:
-        out.append(f"@media (min-width: {bp[b]}) {{ .b-container {{ max-width: var(--binder-layout-container-{b}); }} }}")
-    out += [
-        f".b-grid {{ display: grid; grid-template-columns: repeat({cols}, minmax(0, 1fr)); gap: var(--binder-layout-gutter); }}",
-        ".b-grid > * { grid-column: 1 / -1; min-width: 0; }",
-    ]
-    out += [f".b-grid > .b-col-{n} {{ grid-column: span {n}; }}" for n in range(1, cols + 1)]
-    for b in BREAKPOINTS:
-        rules = " ".join(f".b-grid > .b-col-{b}-{n} {{ grid-column: span {n}; }}" for n in range(1, cols + 1))
-        out.append(f"@media (min-width: {bp[b]}) {{ {rules} }}")
-    for size in ("small", "medium", "large"):
-        out.append(f".b-space-{size} {{ padding-block: var(--binder-space-section-{size}-mobile); }}")
-    rules = " ".join(f".b-space-{size} {{ padding-block: var(--binder-space-section-{size}); }}" for size in ("small", "medium", "large"))
-    out.append(f"@media (min-width: {bp['md']}) {{ {rules} }}")
-    out.append(".b-stack { display: flex; flex-direction: column; gap: var(--b-stack-gap, var(--binder-space-6)); }")
+def animations_css():
+    out = ["/* Animations: animate-pop (pop-ups, a slight overshoot), animate-fade-up and",
+           "   animate-fade-down (showing and hiding), animate-rise (sliding up from below),",
+           "   animate-spin (loading). */"]
+    for name, (frames, timing) in ANIMATIONS.items():
+        out.append(f"@keyframes binder-{name} {{ {frames} }}")
+        out.append(f".animate-{name} {{ animation: binder-{name} {timing}; }}")
     return "\n".join(out) + "\n"
 
 
@@ -319,7 +309,7 @@ def icon_inner(lucide):
 
 def icons_classes():
     """binder-icons.css: one class per purpose, the Lucide drawing as a mask, colored with the
-    text (currentColor): <span class="b-icon b-icon-download" aria-hidden="true"></span>."""
+    text (currentColor): <span class="icon icon-download" aria-hidden="true"></span>."""
     import urllib.parse
     out = [
         f"/* BINDER icons: Lucide {ICONS['version']} (ISC, see icons/LICENSE-lucide), named by purpose",
@@ -334,33 +324,33 @@ def icons_classes():
         )
         url = "data:image/svg+xml," + urllib.parse.quote(svg, safe=" =:/'")
         url = url.replace('"', "'")
-        out.append(f'  .b-icon-{name} {{ --_icon: url("{url}"); }}')
+        out.append(f'  .icon-{name} {{ --_icon: url("{url}"); }}')
     out.append("}")
     return "\n".join(out) + "\n"
 
 
 def icons_css():
-    return """/* Icons. Plain HTML and TYPO3: <span class="b-icon b-icon-download" aria-hidden="true"></span>
+    return """/* Icons. Plain HTML and TYPO3: <span class="icon icon-download" aria-hidden="true"></span>
    (the classes in binder-icons.css; the icon takes the text color). Frameworks: the Lucide package
    (lucide-react, lucide-vue-next, @lucide/astro) with the Lucide name from design/icons.json,
-   class b-icon on it. Sizes: b-icon-sm (16), default (20), b-icon-lg (24), b-icon-xl (32). */
-.b-icon {
+   class icon on it. Sizes: icon-sm (16), default (20), icon-lg (24), icon-xl (32). */
+.icon {
   display: inline-block;
   flex: none;
   width: var(--binder-icon-size-md);
   height: var(--binder-icon-size-md);
   vertical-align: -0.2em;
 }
-span.b-icon {
+span.icon {
   background-color: currentcolor;
   mask: var(--_icon) no-repeat center / contain;
 }
-svg.b-icon {
+svg.icon {
   stroke-width: var(--binder-icon-stroke);
 }
-.b-icon-sm { width: var(--binder-icon-size-sm); height: var(--binder-icon-size-sm); }
-.b-icon-lg { width: var(--binder-icon-size-lg); height: var(--binder-icon-size-lg); }
-.b-icon-xl { width: var(--binder-icon-size-xl); height: var(--binder-icon-size-xl); }
+.icon-sm { width: var(--binder-icon-size-sm); height: var(--binder-icon-size-sm); }
+.icon-lg { width: var(--binder-icon-size-lg); height: var(--binder-icon-size-lg); }
+.icon-xl { width: var(--binder-icon-size-xl); height: var(--binder-icon-size-xl); }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; }
 }
@@ -368,7 +358,7 @@ svg.b-icon {
 
 
 def binder_css():
-    components = "\n".join(src(n) for n in ("buttons.css", "forms.css", "content.css")) + layout_css() + icons_css()
+    components = "\n".join(src(n) for n in ("buttons.css", "forms.css", "content.css")) + animations_css() + icons_css()
     return (
         HEADER
         + "/* Layers: a project's own CSS (unlayered) always wins over binder-base and binder. */\n"
@@ -393,6 +383,7 @@ def bootstrap_scss():
     v = value
     lines = [
         "// BINDER design system for Bootstrap 5: generated by tools/build_design.py. Do not edit.",
+        "// Transition only, while binder-world.com still runs Bootstrap. Tailwind is the standard.",
         "// @import 'binder-bootstrap'; before Bootstrap's own variables.",
         "",
         "// Colors",
@@ -438,13 +429,14 @@ def bootstrap_scss():
         f"$shadow-card-lg: {v('website-shadow.card-lg')};",
         f"$shadow-target: {v('website-shadow.target')};",
         "",
-        "// Grid and spacing",
-        f"$grid-breakpoints: (xs: 0, " + ", ".join(f"{b}: {v('layout.breakpoint-' + b)}" for b in BREAKPOINTS) + ");",
-        f"$container-max-widths: (" + ", ".join(f"{b}: {v('layout.container-' + b)}" for b in BREAKPOINTS) + ");",
-        f"$grid-gutter-width: {v('layout.gutter')};",
-        f"$container-padding-x: {v('layout.container-padding')};",
+        "// Grid and spacing of binder-world.com today. Transition only: the design system uses",
+        "// Tailwind's spacing, grid and breakpoints; these keep the Bootstrap site as it is.",
+        "$grid-breakpoints: (xs: 0, sm: 576px, md: 768px, lg: 992px, xl: 1200px, xxl: 1450px);",
+        "$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1140px, xxl: 1430px);",
+        "$grid-gutter-width: 30px;",
+        "$container-padding-x: 15px;",
         "$spacer: 1rem;",
-        "$spacers: (0: 0, " + ", ".join(f"{n}: {v('space.' + str(n))}" for n in range(1, 9)) + ");",
+        "$spacers: (0: 0, 1: 0.25rem, 2: 0.5rem, 3: 1rem, 4: 1.125rem, 5: 1.25rem, 6: 1.5rem, 7: 2rem, 8: 3rem);",
         "",
         "// Layers and motion",
         *(f"$zindex-{k}: {v('layer.' + t)};" for k, t in (("dropdown", "dropdown"), ("sticky", "sticky"), ("fixed", "fixed"), ("modal-backdrop", "backdrop"), ("modal", "dialog"), ("popover", "popover"), ("tooltip", "tooltip"), ("toast", "toast"))),
@@ -507,7 +499,7 @@ def bootstrap_scss():
 
 
 def tailwind_css():
-    """Tailwind 4: @import "tailwindcss"; @import "binder-tailwind.css"; then bg-accent,
+    """The main output. Tailwind 4: @import "tailwindcss"; @import "binder-tailwind.css"; then bg-accent,
     text-text-muted, rounded-field, font-sans, shadow-card … carry the BINDER values."""
     v = value
     lines = ["/* BINDER design system for Tailwind 4: generated by tools/build_design.py. */", "@theme {"]
@@ -522,6 +514,9 @@ def tailwind_css():
         f"  --radius-button: {v('button.radius')};",
         f"  --ease-standard: {v('motion.ease-standard')};",
         f"  --ease-emphasized: {v('motion.ease-emphasized')};",
+        f"  --ease-back: {v('motion.ease-back')};",
+        *(f"  --animate-{n}: binder-{n} {t.replace('var(--binder-motion-duration-base)', v('motion.duration-base')).replace('var(--binder-motion-duration-slow)', v('motion.duration-slow')).replace('var(--binder-motion-ease-back)', v('motion.ease-back')).replace('var(--binder-motion-ease-emphasized)', v('motion.ease-emphasized')).replace('var(--binder-motion-ease-standard)', v('motion.ease-standard'))};" for n, (_, t) in ANIMATIONS.items() if n != "spin"),
+        *(f"  @keyframes binder-{n} {{ {f} }}" for n, (f, _) in ANIMATIONS.items() if n != "spin"),
         f"  --shadow-sm: {v('shadow.sm')};",
         f"  --shadow-md: {v('shadow.md')};",
         f"  --shadow-lg: {v('shadow.lg')};",

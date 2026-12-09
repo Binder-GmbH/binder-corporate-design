@@ -1,12 +1,12 @@
 /* Buttons, as on binder-world.com since 2026-11-24 (bdxp-typo3 components/_buttons.scss).
-   <button class="b-btn">         primary, BINDER Red with a light gradient (btn-primary)
-   b-btn-outline                  red edge and text, light red on hover (btn-outline-primary);
+   <button class="button">         primary, BINDER Red with a light gradient (btn-primary)
+   button-outline                  red edge and text, light red on hover (btn-outline-primary);
                                   white in a dark context
-   b-btn-outline-dark             dark edge and text (btn-outline-dark); white in a dark context
-   b-btn-link                     text that acts, the line runs back on hover
-   b-btn-arrow / b-btn-arrow-back the arrow after or before the text, as strong as the letters
-   b-btn-sm, b-btn-xs             smaller; b-btn-block fills the width */
-.b-btn {
+   button-outline-dark             dark edge and text (btn-outline-dark); white in a dark context
+   button-link                     text that acts, the line runs back on hover
+   button-arrow / button-arrow-back the arrow after or before the text, as strong as the letters
+   button-sm, button-xs             smaller; button-block fills the width */
+.button {
   --_bg: var(--binder-color-accent);
   --_bg-hover: var(--binder-color-accent-hover);
   --_bg-active: var(--binder-color-accent-active);
@@ -50,26 +50,26 @@
     border-color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
     box-shadow var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
 }
-.b-btn:hover {
+.button:hover {
   border-color: var(--_border-hover);
   background-color: var(--_bg-hover);
   color: var(--_fg-hover);
 }
-.b-btn:active {
+.button:active {
   background-color: var(--_bg-active);
 }
-.b-btn:focus-visible {
+.button:focus-visible {
   outline: var(--binder-focus-outline-width) solid var(--binder-color-accent);
   outline-offset: var(--binder-focus-outline-offset);
 }
-.b-btn:is(:disabled, .disabled, [aria-disabled='true']) {
+.button:is(:disabled, .disabled, [aria-disabled='true']) {
   box-shadow: none;
   opacity: var(--binder-opacity-disabled);
   pointer-events: none;
 }
 
-.b-btn-outline,
-.b-btn-outline-dark {
+.button-outline,
+.button-outline-dark {
   --_bg: transparent;
   --_bg-hover: var(--binder-color-outline-tint);
   --_bg-active: var(--binder-color-outline-tint);
@@ -80,14 +80,14 @@
   --_shadow: var(--binder-button-shadow-outline);
   --_image: none;
 }
-.b-btn-outline-dark {
+.button-outline-dark {
   --_fg: var(--binder-color-outline-dark);
   --_fg-hover: var(--binder-color-outline-dark);
 }
 
 /* The arrow: drawn as strong as the letters next to it, a bit taller than the capitals */
-.b-btn-arrow::after,
-.b-btn-arrow-back::before {
+.button-arrow::after,
+.button-arrow-back::before {
   flex: none;
   width: 0.401em;
   height: 0.8em;
@@ -95,16 +95,16 @@
   content: '';
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40.1 80' fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 7L30.6 40 7.5 73'/%3E%3C/svg%3E") no-repeat center / contain;
 }
-.b-btn-arrow::after {
+.button-arrow::after {
   margin-left: 0.2em; /* with the gap of 0.5em: 0.7em as on binder-world.com */
 }
-.b-btn-arrow-back::before {
+.button-arrow-back::before {
   margin-right: 0.2em;
   transform: scaleX(-1);
 }
 
 /* Text that acts: underlined, the line runs back on hover */
-.b-btn-link {
+.button-link {
   min-height: 0;
   padding: 0;
   border: 0;
@@ -117,42 +117,42 @@
     background-size var(--binder-motion-duration-slow) var(--binder-motion-ease-standard),
     color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
 }
-.b-btn-link:hover {
+.button-link:hover {
   background-color: transparent;
   background-size: 0 var(--binder-link-underline-width);
   color: var(--binder-color-link-hover);
 }
-.b-btn-link:active {
+.button-link:active {
   background-color: transparent;
   color: var(--binder-color-link-active);
 }
 
-.b-btn-sm {
+.button-sm {
   min-height: var(--binder-button-height-sm);
   padding-inline: var(--binder-button-padding-x-sm);
   font-size: var(--binder-button-font-size-sm);
 }
-.b-btn-xs {
+.button-xs {
   min-height: 0;
   padding: var(--binder-button-padding-y-xs) var(--binder-button-padding-x-xs);
   border-radius: var(--binder-button-radius-xs);
   font-size: var(--binder-button-font-size-xs);
 }
-.b-btn-block {
+.button-block {
   display: flex;
   width: 100%;
 }
 
-/* Small screens: the smaller size, as binder-world.com does below md */
-@media (max-width: 767.98px) {
-  .b-btn:not(.b-btn-xs, .b-btn-link) {
+/* Small screens (below Tailwind md, 48rem): the smaller size, as binder-world.com */
+@media (width < 48rem) {
+  .button:not(.button-xs, .button-link) {
     min-height: var(--binder-button-height-sm);
     padding-inline: var(--binder-button-padding-x-sm);
     font-size: var(--binder-button-font-size-sm);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .b-btn {
+  .button {
     transition: none;
   }
 }

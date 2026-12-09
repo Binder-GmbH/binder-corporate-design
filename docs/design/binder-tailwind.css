@@ -57,6 +57,15 @@
   --radius-button: 10px;
   --ease-standard: cubic-bezier(0.42, 0, 0.58, 1);
   --ease-emphasized: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-back: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --animate-pop: binder-pop 200ms cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+  --animate-fade-up: binder-fade-up 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-fade-down: binder-fade-down 300ms cubic-bezier(0.42, 0, 0.58, 1) both;
+  --animate-rise: binder-rise 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  @keyframes binder-pop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+  @keyframes binder-fade-up { from { opacity: 0; transform: translateY(50%); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes binder-fade-down { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(50%); } }
+  @keyframes binder-rise { from { opacity: 0.7; transform: translateY(100%); } to { opacity: 1; transform: translateY(0); } }
   --shadow-sm: 0 0 0 1px #10101014, 0 1px 3px 0 #1010101f, 0 1px 2px -1px #1010101f;
   --shadow-md: 0 0 0 1px #10101014, 0 4px 6px -1px #1010101f, 0 2px 4px -2px #1010101f;
   --shadow-lg: 0 0 0 1px #10101014, 0 10px 15px -3px #1010101f, 0 4px 6px -4px #1010101f;

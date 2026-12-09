@@ -28,14 +28,17 @@ light coloring, quotation layers.
 ## The red line above titles
 
 A short red line sits directly above main titles. All measurements derive from
-X, the cap height of the title (baseline to the top of a capital letter), so the
-rule holds at any scale.
+the font size of the title, so the rule holds at any scale.
 
 | Property | Rule |
 |---|---|
 | Color | BINDER Red |
 | Placement | Directly above the title, always flush left |
-| Thickness | **0.1 × X** |
+| Thickness | **0.1 ×** font size |
 | Length | Width of the **first three letters** of the title |
-| Distance to title | **0.3 × X** |
+| Distance to title | **⅓ ×** font size, to the top of the capitals |
 
+At 50 pt type: thickness 5 pt, distance 16.6 pt. At 25 pt: 2.5 pt and 8.3 pt.
+(The manual's text says 0.3 × font size; its own examples use one third, which
+is what applies.) On screen the length is `3ch`, the average width of three
+letters.
