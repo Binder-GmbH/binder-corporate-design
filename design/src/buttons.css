@@ -1,0 +1,158 @@
+/* Buttons, as on binder-world.com since 2026-11-24 (bdxp-typo3 components/_buttons.scss).
+   <button class="b-btn">         primary, BINDER Red with a light gradient (btn-primary)
+   b-btn-outline                  red edge and text, light red on hover (btn-outline-primary);
+                                  white in a dark context
+   b-btn-outline-dark             dark edge and text (btn-outline-dark); white in a dark context
+   b-btn-link                     text that acts, the line runs back on hover
+   b-btn-arrow / b-btn-arrow-back the arrow after or before the text, as strong as the letters
+   b-btn-sm, b-btn-xs             smaller; b-btn-block fills the width */
+.b-btn {
+  --_bg: var(--binder-color-accent);
+  --_bg-hover: var(--binder-color-accent-hover);
+  --_bg-active: var(--binder-color-accent-active);
+  --_fg: var(--binder-color-text-on-accent);
+  --_fg-hover: var(--_fg);
+  --_border: transparent;
+  --_border-hover: transparent;
+  --_shadow: var(--binder-button-shadow);
+  --_image: var(--binder-button-gradient);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: var(--binder-button-height);
+  margin: 0;
+  padding: var(--binder-button-padding-y) var(--binder-button-padding-x);
+  border: 1px solid var(--_border);
+  border-radius: var(--binder-button-radius);
+  background-color: var(--_bg);
+  background-image: var(--_image);
+  box-shadow: var(--_shadow);
+  color: var(--_fg);
+  font-family: var(--binder-font-sans);
+  font-size: var(--binder-button-font-size);
+  font-weight: var(--binder-button-font-weight);
+  line-height: var(--binder-line-height-tight);
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+  cursor: pointer;
+  user-select: none;
+  -webkit-font-smoothing: antialiased; /* white on red looks heavier than it is on macOS */
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
+    background-color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
+    border-color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
+    box-shadow var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
+}
+.b-btn:hover {
+  border-color: var(--_border-hover);
+  background-color: var(--_bg-hover);
+  color: var(--_fg-hover);
+}
+.b-btn:active {
+  background-color: var(--_bg-active);
+}
+.b-btn:focus-visible {
+  outline: var(--binder-focus-outline-width) solid var(--binder-color-accent);
+  outline-offset: var(--binder-focus-outline-offset);
+}
+.b-btn:is(:disabled, .disabled, [aria-disabled='true']) {
+  box-shadow: none;
+  opacity: var(--binder-opacity-disabled);
+  pointer-events: none;
+}
+
+.b-btn-outline,
+.b-btn-outline-dark {
+  --_bg: transparent;
+  --_bg-hover: var(--binder-color-outline-tint);
+  --_bg-active: var(--binder-color-outline-tint);
+  --_fg: var(--binder-color-outline);
+  --_fg-hover: var(--binder-color-outline-hover);
+  --_border: currentcolor;
+  --_border-hover: currentcolor;
+  --_shadow: var(--binder-button-shadow-outline);
+  --_image: none;
+}
+.b-btn-outline-dark {
+  --_fg: var(--binder-color-outline-dark);
+  --_fg-hover: var(--binder-color-outline-dark);
+}
+
+/* The arrow: drawn as strong as the letters next to it, a bit taller than the capitals */
+.b-btn-arrow::after,
+.b-btn-arrow-back::before {
+  flex: none;
+  width: 0.401em;
+  height: 0.8em;
+  background-color: currentcolor;
+  content: '';
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40.1 80' fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 7L30.6 40 7.5 73'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+.b-btn-arrow::after {
+  margin-left: 0.2em; /* with the gap of 0.5em: 0.7em as on binder-world.com */
+}
+.b-btn-arrow-back::before {
+  margin-right: 0.2em;
+  transform: scaleX(-1);
+}
+
+/* Text that acts: underlined, the line runs back on hover */
+.b-btn-link {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 100% var(--binder-link-underline-width) no-repeat;
+  box-shadow: none;
+  color: var(--binder-color-link);
+  font-weight: var(--binder-link-font-weight);
+  transition:
+    background-size var(--binder-motion-duration-slow) var(--binder-motion-ease-standard),
+    color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
+}
+.b-btn-link:hover {
+  background-color: transparent;
+  background-size: 0 var(--binder-link-underline-width);
+  color: var(--binder-color-link-hover);
+}
+.b-btn-link:active {
+  background-color: transparent;
+  color: var(--binder-color-link-active);
+}
+
+.b-btn-sm {
+  min-height: var(--binder-button-height-sm);
+  padding-inline: var(--binder-button-padding-x-sm);
+  font-size: var(--binder-button-font-size-sm);
+}
+.b-btn-xs {
+  min-height: 0;
+  padding: var(--binder-button-padding-y-xs) var(--binder-button-padding-x-xs);
+  border-radius: var(--binder-button-radius-xs);
+  font-size: var(--binder-button-font-size-xs);
+}
+.b-btn-block {
+  display: flex;
+  width: 100%;
+}
+
+/* Small screens: the smaller size, as binder-world.com does below md */
+@media (max-width: 767.98px) {
+  .b-btn:not(.b-btn-xs, .b-btn-link) {
+    min-height: var(--binder-button-height-sm);
+    padding-inline: var(--binder-button-padding-x-sm);
+    font-size: var(--binder-button-font-size-sm);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .b-btn {
+    transition: none;
+  }
+}

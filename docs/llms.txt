@@ -1,0 +1,149 @@
+# BINDER Design System
+
+> How BINDER GmbH looks on screen: colors, type, spacing, buttons, links, form fields, surfaces,
+> shadows, notices and the logo, in light and dark. Plain CSS with the prefix `b-`, plus the same
+> values for Bootstrap 5 and Tailwind 4. Use it for every BINDER web project: binder-world.com,
+> the myBINDER portal, BINDER Forms, internal tools. Status: prototype.
+
+Everything comes from one source, `design/tokens.json` (Design Tokens Community Group format),
+and the corporate palette in `tokens/colors.json`. `python3 tools/build_design.py` generates the
+files below. Never edit generated files, and never hard-code a color, size or shadow: use the
+tokens.
+
+## Files
+
+- [binder.css](design/binder.css): tokens and all components. Load this.
+- [binder-tokens.css](design/binder-tokens.css): the CSS variables only (`--binder-*`).
+- [binder-base.css](design/binder-base.css): optional defaults for bare elements (body, headings, links).
+- [binder-logo.css](design/binder-logo.css): the logo as classes.
+- [binder-icons.css](design/binder-icons.css): the icon vocabulary as classes (`b-icon-download` …).
+- [binder-bootstrap.scss](design/binder-bootstrap.scss): Bootstrap 5 variables; import before Bootstrap.
+- [binder-tailwind.css](design/binder-tailwind.css): Tailwind 4 `@theme`; import after `tailwindcss`.
+- [Example page](design/index.html): every component, in light and dark. Copy markup from here.
+
+## Use
+
+Plain HTML: `<link rel="stylesheet" href="binder.css">`. Components sit in the CSS layer
+`binder`; a project's own unlayered CSS always wins.
+
+Bootstrap (binder-world.com): `@import "binder-bootstrap"; @import "bootstrap/scss/bootstrap";`.
+The existing markup (`btn-primary`, `form-control`, `form-floating`) takes the BINDER values.
+
+Tailwind (portal, hub): `@import "tailwindcss"; @import "binder-tailwind.css"; @import "binder.css";`.
+Then `bg-accent`, `text-text-muted`, `rounded-field`, `shadow-sm` … carry the BINDER values.
+Declare the layer order first so utilities win: `@layer theme, base, binder-base, binder, components, utilities;`.
+
+## Light and dark
+
+`data-theme` on `<html>` or on any element: `light` (default), `dark`, or `auto` (follows the
+system). A dark box on a light page is `<div data-theme="dark">`: it brings its own ground and
+everything inside follows. Colors with a dark value are `light-dark()` in the tokens; nothing
+else is needed.
+
+## Tokens (CSS variables)
+
+- Palette: `--binder-red` (#e60000), `--binder-red-dark`, `--binder-red-100…300`, `--binder-gray-100…900`
+  (Porcelain to Graphite), `--binder-white`, `--binder-black`, `--binder-green`,
+  `--binder-chart-a…l` (chart colors, with computed dark variants).
+- By purpose (use these in components): `--binder-color-text`, `-text-muted`, `-background`,
+  `-surface`, `-surface-muted`, `-surface-accent`, `-border`, `-accent`, `-accent-hover`,
+  `-link`, `-link-hover`, `-outline`.
+- Fields: `--binder-field-text`, `-muted`, `-border`, `-border-hover`, `-error`, `-height` (58px), `-radius` (10px).
+- Buttons: `--binder-button-*` (height 52px, padding 12/32px, 17px, weight 650, radius 10px).
+- Type: `--binder-font-sans` (Source Sans 3), `--binder-font-serif` (Source Serif 4, quotations
+  only), `--binder-size-h1…h5` (55/40/35/25/18px), `--binder-size-text-body` (18px).
+- Shadows: `--binder-shadow-sm`, `-md`, `-lg`, `-xl` (as Tailwind). sm for surfaces at rest, md on
+  hover, lg for dropdowns and sticky bars, xl for dialogs.
+- Icons: `--binder-icon-size-sm|md|lg|xl` (16/20/24/32px), stroke 2.
+- Motion: `--binder-motion-duration-fast|base|slow` (150/200/300ms), `--binder-motion-ease-standard`,
+  `--binder-motion-ease-emphasized`. fast for colors (buttons, fields, links), base for shadows and
+  small movements, slow for larger ones. prefers-reduced-motion turns transitions off.
+- Layers (z-index, as Bootstrap): `--binder-layer-dropdown` 1000, `-sticky` 1020, `-fixed` 1030,
+  `-backdrop` 1050, `-dialog` 1055, `-popover` 1070, `-tooltip` 1080, `-toast` 1090.
+- Lines and transparency: `--binder-border-width` (1px), `-strong` (2px), `-accent` (3px);
+  `--binder-opacity-disabled` (0.4).
+- Layout: breakpoints 576/768/992/1200/1450px, containers 540/720/960/1140/1430px, gutter 30px,
+  `--binder-space-1…8` (4px to 48px), section spacing `--binder-space-section-small|medium|large`
+  (80/160/200px, 48/80/160px on small screens).
+
+## Components
+
+Buttons: `<a class="b-btn" href="…">` is the primary button (BINDER Red). `b-btn-outline` (red
+edge, white in dark), `b-btn-outline-dark`, `b-btn-link` (text with an underline that runs back).
+Arrow: `b-btn-arrow` (after) or `b-btn-arrow-back` (before). Sizes: `b-btn-sm`, `b-btn-xs`;
+`b-btn-block` fills the width.
+
+Form field, always with a floating label; `placeholder=" "` is required:
+
+```html
+<div class="b-field">
+  <input class="b-input" id="city" name="city" placeholder=" ">
+  <label for="city">City <span class="b-required">*</span></label>
+</div>
+<p class="b-help">…</p> or <p class="b-error">…</p>
+```
+
+`b-select` and `b-textarea` work the same. Invalid: `aria-invalid="true"`. Choices:
+`<label class="b-check"><input type="checkbox"> Text</label>` (also radio), on/off:
+`<label class="b-switch"><input type="checkbox" role="switch"> Text</label>`.
+Layout: `b-form` (fields below each other), `b-row` (side by side), `b-fieldset` + `b-legend`,
+`b-actions` (buttons).
+
+Surfaces (grounds for any box, content is up to the project): `b-surface` (white, 5px, shadow-sm),
+`b-surface-flat` (white, grey edge, square), `b-surface-accent` (grey, square, red line on top),
+`b-surface-muted` (grey). Modifiers: `b-surface-hover` (lifts on hover), `b-surface-flush` (no
+inner space). Shadows on anything: `b-shadow-sm|md|lg|xl`.
+
+Text: `b-link` (link in running text), `b-title` (heading with the red line above it),
+`b-quote` (quotation in Source Serif 4 italic). Notices: `b-alert`, `b-alert-success`,
+`b-alert-warning`, `b-alert-danger`.
+
+Layout: `b-container`, `b-container-wide`, `b-grid` with `b-col-{1…12}` and
+`b-col-{sm|md|lg|xl|xxl}-{1…12}`, sections `b-section` / `b-section-muted`,
+spacing `b-space-small|medium|large`.
+
+Icons: one icon per purpose, all from Lucide (lucide.dev), defined in `design/icons.json`.
+Plain HTML and TYPO3: `<span class="b-icon b-icon-download" aria-hidden="true"></span>` (needs
+binder-icons.css). Astro, Vue, React: the Lucide package (`@lucide/astro`, `lucide-vue-next`,
+`lucide-react`) with the Lucide name from icons.json and class `b-icon`. Sizes `b-icon-sm`,
+default, `b-icon-lg`, `b-icon-xl`; the icon takes the text color. Purposes, e.g.: next, back,
+external, expand, close, download, upload, search, add, delete, edit, print, link, view, compare,
+favorite, info, success, warning, error, help, document, calendar, location, world, user,
+company, mail, phone, support, device, lab, service, calibration, temperature, humidity. In a
+button: `<a class="b-btn"><span class="b-icon b-icon-download" aria-hidden="true"></span>Data sheet</a>`.
+
+Logo: `<span class="b-logo" role="img" aria-label="BINDER"></span>`, height with
+`--b-logo-height`. Variants `b-logo-black`, `b-logo-white`, `b-logo-white-claim`,
+`b-logo-red-white-claim`, `b-logo-symbol`. In dark the logo in color turns to red symbol with
+white word mark, the black one to white, by itself.
+
+## Rules
+
+- One red (primary) button per view. Next to it: outline or link. There is no grey button and no
+  black button.
+- Grounds are white or grey. No black and no red backgrounds, no colored sections.
+- Form fields always have the floating label. No labels above fields, no underline-only fields.
+- Text on screen is near black; BINDER Red is for actions, links and emphasis, never for body text.
+- Source Serif 4 only for quotations.
+- Logo: in color, black or white only, never recolored. The word mark never without the symbol.
+  The symbol alone only where the full logo does not fit (favicon). Clear space 1.5 × symbol height.
+- Chart colors only for data, and only in the prescribed sequences: 2 values A D, 3 A D H,
+  4 A D H K, 5 A D G J L, 6 A C E G I K, 7 A C E G I J L, 8 A B D F H I K L, 9 A B D E G H I K L,
+  10 A B D E G H I J K L, 11 A B C D E G H I J K L.
+- Icons only from the vocabulary in `design/icons.json`, by purpose: the same purpose always has
+  the same icon. No other icon set, no icon font. Social media logos: Simple Icons. Product
+  pictograms: BINDER's own set. An icon next to text never replaces the text, except in
+  icon-only buttons, which need an aria-label.
+- Do not invent components, colors or shadows. If something is missing, build it from the tokens
+  in the project and say so.
+
+## Not part of the system
+
+Cards and teasers as a fixed layout (title, image, text are up to each project; use a surface),
+tables, tabs, accordions, dialogs, breadcrumb, pagination and navigation. These follow once a
+project needs them.
+
+## Source
+
+BINDER Corporate Design Manual (colors, typography, logo), binder-world.com (buttons since
+2026-11-24, fields), BINDER Forms (field look, dark values). Questions: marketing@binder-world.com.

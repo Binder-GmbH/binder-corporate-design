@@ -1,0 +1,259 @@
+/* Form fields with a floating label, as in BINDER Forms and on binder-world.com: the label sits in
+   the field and moves to its top edge as soon as there is a value or the field has the focus.
+   Pure CSS, the same technique as Bootstrap's form-floating:
+
+     <div class="b-field">
+       <input class="b-input" id="city" name="city" placeholder=" ">   (placeholder=" " is needed)
+       <label for="city">City <span class="b-required">*</span></label>
+     </div>
+     <p class="b-help">…</p>  or  <p class="b-error">…</p>
+
+   Select: <select class="b-select">, its label always sits at the top. Textarea: b-textarea.
+   Invalid: aria-invalid="true". Choices: <label class="b-check"><input type="checkbox"> Text</label>
+   (also radio), b-switch for on and off.
+   Layout: b-form (fields one below the other), b-row (side by side), b-actions (buttons). */
+.b-form {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+.b-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+  gap: 1rem;
+}
+.b-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.b-field {
+  position: relative;
+  min-width: 0;
+}
+
+.b-input,
+.b-select,
+.b-textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--binder-field-height);
+  margin: 0;
+  padding: 24px var(--binder-field-padding-x) 8px;
+  border: 1px solid var(--binder-field-border);
+  border-radius: var(--binder-field-radius);
+  background-color: var(--binder-field-surface);
+  color: var(--binder-field-text);
+  font-family: var(--binder-font-sans);
+  font-size: var(--binder-field-font-size);
+  line-height: 1.5;
+  appearance: none;
+  transition:
+    border-color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
+    box-shadow var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
+}
+.b-textarea {
+  height: auto;
+  min-height: 8rem;
+  resize: vertical;
+}
+.b-select {
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235f6b7c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-position: right var(--binder-field-padding-x) center;
+  background-repeat: no-repeat;
+  background-size: 1.125rem;
+  cursor: pointer;
+}
+.b-input::placeholder,
+.b-textarea::placeholder {
+  color: transparent;
+}
+:is(.b-input, .b-select, .b-textarea):hover {
+  border-color: var(--binder-field-border-hover);
+}
+:is(.b-input, .b-select, .b-textarea):focus {
+  border-color: var(--binder-color-accent);
+  outline: 0;
+  box-shadow: 0 0 0 var(--binder-focus-ring-width) var(--binder-color-accent-ring);
+}
+:is(.b-input, .b-select, .b-textarea)[aria-invalid='true'] {
+  border-color: var(--binder-field-error);
+}
+:is(.b-input, .b-select, .b-textarea):disabled {
+  background-color: var(--binder-field-surface-muted);
+  color: var(--binder-field-muted);
+  cursor: not-allowed;
+}
+
+/* The label: inside the field, moves up and shrinks with a value or the focus */
+.b-field > label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 16px var(--binder-field-padding-x);
+  overflow: hidden;
+  border: 1px solid transparent;
+  color: var(--binder-field-muted);
+  font-size: var(--binder-field-font-size);
+  line-height: 1.5;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transform-origin: 0 0;
+  transition:
+    transform var(--binder-motion-duration-fast) var(--binder-motion-ease-standard),
+    color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
+}
+.b-field > :is(.b-input, .b-textarea):is(:focus, :not(:placeholder-shown)) ~ label,
+.b-field > .b-select ~ label {
+  transform: scale(0.75) translate(4.5px, -12px);
+}
+.b-field > :is(.b-input, .b-select, .b-textarea):focus ~ label {
+  color: var(--binder-color-accent);
+}
+.b-field > [aria-invalid='true'] ~ label {
+  color: var(--binder-field-error);
+}
+.b-required {
+  color: var(--binder-color-accent);
+}
+.b-help,
+.b-error {
+  margin: 0.375rem 0 0 var(--binder-field-padding-x);
+  font-size: var(--binder-size-text-sm);
+  line-height: 1.4;
+}
+.b-help {
+  color: var(--binder-field-muted);
+}
+.b-error {
+  color: var(--binder-field-error);
+  font-weight: var(--binder-weight-semibold);
+}
+
+/* Checkbox and radio: 20 px, rounded 5 px, red when checked */
+.b-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--binder-field-text);
+  font-size: var(--binder-field-font-size);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.b-check input {
+  flex: none;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  border: 1px solid var(--binder-field-border-hover);
+  border-radius: var(--binder-size-radius-sm);
+  background: var(--binder-field-surface) center / 100% no-repeat;
+  appearance: none;
+  cursor: pointer;
+}
+.b-check input[type='radio'] {
+  border-radius: 50%;
+}
+.b-check input:checked {
+  border-color: var(--binder-color-accent);
+  background-color: var(--binder-color-accent);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3E%3C/svg%3E");
+}
+.b-check input[type='radio']:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -8 16 16'%3E%3Ccircle r='3' fill='white'/%3E%3C/svg%3E");
+}
+.b-check input:focus-visible {
+  border-color: var(--binder-color-accent);
+  outline: 0;
+  box-shadow: 0 0 0 var(--binder-focus-ring-width) var(--binder-color-accent-ring);
+}
+.b-check input:disabled {
+  opacity: var(--binder-opacity-disabled);
+  cursor: not-allowed;
+}
+.b-check small {
+  display: block;
+  color: var(--binder-field-muted);
+  font-size: var(--binder-size-text-sm);
+}
+
+/* On and off: <label class="b-switch"><input type="checkbox" role="switch"> Text</label> */
+.b-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--binder-field-text);
+  cursor: pointer;
+}
+.b-switch input {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  margin: 0;
+  border-radius: var(--binder-size-radius-pill);
+  background: var(--binder-field-border);
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--binder-motion-duration-base) var(--binder-motion-ease-standard);
+}
+.b-switch input::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--binder-white);
+  box-shadow: 0 1px 2px rgb(16 24 40 / 20%);
+  content: '';
+  transition: transform var(--binder-motion-duration-base) var(--binder-motion-ease-standard);
+}
+.b-switch input:checked {
+  background: var(--binder-color-accent);
+}
+.b-switch input:checked::after {
+  transform: translateX(20px);
+}
+.b-switch input:focus-visible {
+  outline: 0;
+  box-shadow: 0 0 0 var(--binder-focus-ring-width) var(--binder-color-accent-ring);
+}
+
+.b-fieldset {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.b-legend {
+  float: left; /* lets the fieldset's gap apply below the legend */
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--binder-color-text);
+  font-size: var(--binder-size-h5);
+  font-weight: var(--binder-weight-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-field > label,
+  .b-input,
+  .b-select,
+  .b-textarea,
+  .b-switch input,
+  .b-switch input::after {
+    transition: none;
+  }
+}

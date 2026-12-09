@@ -1,0 +1,361 @@
+{
+  "$description": "The BINDER icon vocabulary: one icon per purpose, from Lucide (lucide.dev, ISC license). Use the purpose name; the Lucide name is what the Lucide packages (lucide, lucide-react, lucide-vue-next, @lucide/astro) call it. \"website\" is the icon of the binder-world.com icon font it replaces. Social media logos are not part of Lucide; use Simple Icons. Product pictograms are a BINDER set of their own.",
+  "library": "lucide",
+  "version": "1.85.0",
+  "strokeWidth": 2,
+  "icons": {
+    "next": {
+      "lucide": "arrow-right",
+      "group": "Navigation",
+      "website": "icon-arrow-right"
+    },
+    "back": {
+      "lucide": "arrow-left",
+      "group": "Navigation",
+      "website": "icon-arrow-left / icon-back"
+    },
+    "external": {
+      "lucide": "arrow-up-right",
+      "group": "Navigation",
+      "website": "icon-chevron-up-right"
+    },
+    "expand": {
+      "lucide": "chevron-down",
+      "group": "Navigation",
+      "website": "icon-chevron-down"
+    },
+    "collapse": {
+      "lucide": "chevron-up",
+      "group": "Navigation",
+      "website": "icon-chevron-up"
+    },
+    "forward": {
+      "lucide": "chevron-right",
+      "group": "Navigation",
+      "website": "icon-chevron-right"
+    },
+    "previous": {
+      "lucide": "chevron-left",
+      "group": "Navigation",
+      "website": "icon-chevron-left"
+    },
+    "menu": {
+      "lucide": "menu",
+      "group": "Navigation"
+    },
+    "close": {
+      "lucide": "x",
+      "group": "Navigation",
+      "website": "icon-cross / icon-cross-bold"
+    },
+    "more": {
+      "lucide": "ellipsis",
+      "group": "Navigation"
+    },
+    "home": {
+      "lucide": "house",
+      "group": "Navigation"
+    },
+    "download": {
+      "lucide": "download",
+      "group": "Actions",
+      "website": "icon-download"
+    },
+    "upload": {
+      "lucide": "upload",
+      "group": "Actions"
+    },
+    "search": {
+      "lucide": "search",
+      "group": "Actions",
+      "website": "icon-search"
+    },
+    "filter": {
+      "lucide": "list-filter",
+      "group": "Actions"
+    },
+    "add": {
+      "lucide": "plus",
+      "group": "Actions",
+      "website": "icon-plus"
+    },
+    "remove": {
+      "lucide": "minus",
+      "group": "Actions"
+    },
+    "delete": {
+      "lucide": "trash-2",
+      "group": "Actions",
+      "website": "icon-trash"
+    },
+    "edit": {
+      "lucide": "pencil",
+      "group": "Actions"
+    },
+    "copy": {
+      "lucide": "copy",
+      "group": "Actions"
+    },
+    "share": {
+      "lucide": "share-2",
+      "group": "Actions"
+    },
+    "print": {
+      "lucide": "printer",
+      "group": "Actions",
+      "website": "icon-print"
+    },
+    "link": {
+      "lucide": "link",
+      "group": "Actions",
+      "website": "icon-link"
+    },
+    "reset": {
+      "lucide": "rotate-ccw",
+      "group": "Actions"
+    },
+    "send": {
+      "lucide": "send",
+      "group": "Actions"
+    },
+    "view": {
+      "lucide": "eye",
+      "group": "Actions",
+      "website": "icon-eye"
+    },
+    "compare": {
+      "lucide": "git-compare-arrows",
+      "group": "Actions",
+      "website": "icon-compare"
+    },
+    "favorite": {
+      "lucide": "heart",
+      "group": "Actions",
+      "website": "icon-heart / icon-heart-full"
+    },
+    "rate": {
+      "lucide": "star",
+      "group": "Actions",
+      "website": "icon-star"
+    },
+    "settings": {
+      "lucide": "settings",
+      "group": "Actions",
+      "website": "icon-settings"
+    },
+    "login": {
+      "lucide": "log-in",
+      "group": "Actions"
+    },
+    "logout": {
+      "lucide": "log-out",
+      "group": "Actions",
+      "website": "icon-logout"
+    },
+    "play": {
+      "lucide": "play",
+      "group": "Actions",
+      "website": "icon-play"
+    },
+    "pause": {
+      "lucide": "pause",
+      "group": "Actions",
+      "website": "icon-pause"
+    },
+    "grid-view": {
+      "lucide": "layout-grid",
+      "group": "Actions",
+      "website": "icon-card"
+    },
+    "list-view": {
+      "lucide": "list",
+      "group": "Actions"
+    },
+    "info": {
+      "lucide": "info",
+      "group": "Status"
+    },
+    "success": {
+      "lucide": "circle-check",
+      "group": "Status",
+      "website": "icon-check"
+    },
+    "warning": {
+      "lucide": "triangle-alert",
+      "group": "Status"
+    },
+    "error": {
+      "lucide": "circle-alert",
+      "group": "Status"
+    },
+    "help": {
+      "lucide": "circle-question-mark",
+      "group": "Status"
+    },
+    "done": {
+      "lucide": "check",
+      "group": "Status",
+      "website": "icon-check"
+    },
+    "verified": {
+      "lucide": "badge-check",
+      "group": "Status"
+    },
+    "secure": {
+      "lucide": "shield-check",
+      "group": "Status"
+    },
+    "security-issue": {
+      "lucide": "shield-alert",
+      "group": "Status"
+    },
+    "document": {
+      "lucide": "file-text",
+      "group": "Objects",
+      "website": "icon-file"
+    },
+    "document-download": {
+      "lucide": "file-down",
+      "group": "Objects"
+    },
+    "document-add": {
+      "lucide": "file-plus",
+      "group": "Objects",
+      "website": "icon-file-add"
+    },
+    "calendar": {
+      "lucide": "calendar",
+      "group": "Objects",
+      "website": "icon-calendar"
+    },
+    "appointment": {
+      "lucide": "calendar-check",
+      "group": "Objects",
+      "website": "icon-event-confirm"
+    },
+    "due-date": {
+      "lucide": "calendar-clock",
+      "group": "Objects"
+    },
+    "time": {
+      "lucide": "clock",
+      "group": "Objects"
+    },
+    "location": {
+      "lucide": "map-pin",
+      "group": "Objects",
+      "website": "icon-location"
+    },
+    "world": {
+      "lucide": "globe",
+      "group": "Objects",
+      "website": "icon-globe / icon-web"
+    },
+    "quote": {
+      "lucide": "quote",
+      "group": "Objects",
+      "website": "icon-quote"
+    },
+    "knowledge": {
+      "lucide": "book-open",
+      "group": "Objects"
+    },
+    "news": {
+      "lucide": "megaphone",
+      "group": "Objects"
+    },
+    "presentation": {
+      "lucide": "presentation",
+      "group": "Objects"
+    },
+    "gift": {
+      "lucide": "gift",
+      "group": "Objects"
+    },
+    "inbox": {
+      "lucide": "inbox",
+      "group": "Objects"
+    },
+    "explore": {
+      "lucide": "compass",
+      "group": "Objects",
+      "website": "icon-compass"
+    },
+    "user": {
+      "lucide": "user",
+      "group": "People",
+      "website": "icon-profile"
+    },
+    "users": {
+      "lucide": "users",
+      "group": "People"
+    },
+    "invite": {
+      "lucide": "user-plus",
+      "group": "People"
+    },
+    "company": {
+      "lucide": "building",
+      "group": "People"
+    },
+    "mail": {
+      "lucide": "mail",
+      "group": "Contact",
+      "website": "icon-mail"
+    },
+    "phone": {
+      "lucide": "phone",
+      "group": "Contact"
+    },
+    "chat": {
+      "lucide": "message-square",
+      "group": "Contact",
+      "website": "icon-chat"
+    },
+    "support": {
+      "lucide": "headset",
+      "group": "Contact"
+    },
+    "device": {
+      "lucide": "package",
+      "group": "Lab",
+      "website": "(product pictograms: own BINDER set)"
+    },
+    "add-device": {
+      "lucide": "package-plus",
+      "group": "Lab"
+    },
+    "lab": {
+      "lucide": "flask-conical",
+      "group": "Lab"
+    },
+    "service": {
+      "lucide": "wrench",
+      "group": "Lab"
+    },
+    "calibration": {
+      "lucide": "clipboard-check",
+      "group": "Lab"
+    },
+    "temperature": {
+      "lucide": "thermometer",
+      "group": "Lab"
+    },
+    "humidity": {
+      "lucide": "droplets",
+      "group": "Lab"
+    },
+    "light": {
+      "lucide": "sun",
+      "group": "Lab"
+    },
+    "co2": {
+      "lucide": "cloud",
+      "group": "Lab"
+    },
+    "project": {
+      "lucide": "clipboard-list",
+      "group": "Lab"
+    }
+  }
+}

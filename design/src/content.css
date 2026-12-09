@@ -1,0 +1,166 @@
+/* Links, headings, sections, notices, tags, cards.
+   b-link       a link in running text: red, 2 px line that runs back on hover
+   b-title      a heading with the red line above it (design-principles.md: 0.1 × X thick,
+                first three letters long, 0.3 × X above the title; X = cap height ≈ 0.66 em)
+   b-section    a full-width band: white, or b-section-muted (grey)
+   b-quote      a quotation in Source Serif 4 italic (typography.md: quotations only)
+   b-surface    a ground for any box: white, rounded 5 px, raised with a defined shadow.
+                What goes inside is up to the project. Variants:
+                b-surface-flat    white with a grey edge, square (product slider)
+                b-surface-accent  grey, square, a red line on top (card grid)
+                b-surface-muted   grey, no line
+                b-surface-hover   lifts on hover (for a surface that is a link)
+                b-surface-flush   no inner space (an image up to the edges)
+   b-shadow-{sm,md,lg,xl}  the shadow scale on anything (as Tailwind's shadow-sm … shadow-xl) */
+.b-link {
+  background: linear-gradient(currentcolor, currentcolor) 0 100% / 100% var(--binder-link-underline-width) no-repeat;
+  color: var(--binder-color-link);
+  font-weight: var(--binder-link-font-weight);
+  text-decoration: none;
+  transition:
+    background-size var(--binder-motion-duration-slow) var(--binder-motion-ease-standard),
+    color var(--binder-motion-duration-fast) var(--binder-motion-ease-standard);
+}
+.b-link:hover {
+  background-size: 0 var(--binder-link-underline-width);
+  color: var(--binder-color-link-hover);
+}
+.b-link:active {
+  color: var(--binder-color-link-active);
+}
+.b-link:focus-visible {
+  outline: var(--binder-focus-outline-width) solid var(--binder-color-accent);
+  outline-offset: 2px;
+}
+
+.b-title {
+  position: relative;
+  padding-top: calc(0.066em + 0.198em);
+  font-weight: var(--binder-weight-strong);
+}
+.b-title::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1.75em;
+  height: 0.066em;
+  min-height: 2px;
+  background: var(--binder-color-accent);
+  content: '';
+}
+
+.b-section {
+  padding-block: var(--binder-space-section-small-mobile);
+}
+@media (min-width: 768px) {
+  .b-section {
+    padding-block: var(--binder-space-section-small);
+  }
+}
+.b-section-muted {
+  background: var(--binder-color-surface-muted);
+}
+
+.b-quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--binder-font-serif);
+  font-size: var(--binder-size-text-lead);
+  font-style: italic;
+  font-weight: var(--binder-weight-regular);
+  line-height: 1.35;
+}
+.b-quote footer {
+  margin-top: 0.75rem;
+  color: var(--binder-color-text-muted);
+  font-family: var(--binder-font-sans);
+  font-size: var(--binder-size-text-md);
+  font-style: normal;
+}
+.b-quote footer strong {
+  color: var(--binder-color-text);
+  font-weight: var(--binder-weight-strong);
+}
+
+.b-alert {
+  --_c: light-dark(#1e4f8a, #9cc3f0);
+  --_bg: light-dark(#eff5fc, rgb(30 79 138 / 25%));
+  display: block;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--_c);
+  border-radius: var(--binder-size-radius-sm);
+  background: var(--_bg);
+  color: var(--binder-color-text);
+  font-size: var(--binder-size-text-md);
+  line-height: 1.5;
+}
+.b-alert strong {
+  color: var(--_c);
+}
+.b-alert-success {
+  --_c: light-dark(#166534, #6ee7b7);
+  --_bg: light-dark(#ecfdf5, rgb(16 185 129 / 14%));
+}
+.b-alert-warning {
+  --_c: light-dark(#92400e, #fcd34d);
+  --_bg: light-dark(#fffbeb, rgb(217 119 6 / 16%));
+}
+.b-alert-danger {
+  --_c: var(--binder-field-error);
+  --_bg: var(--binder-field-error-tint);
+}
+
+.b-surface {
+  display: block;
+  box-sizing: border-box;
+  padding: var(--b-surface-padding, 2rem);
+  overflow: hidden;
+  border-radius: var(--binder-size-radius-sm);
+  background: var(--binder-color-surface);
+  box-shadow: var(--binder-shadow-sm);
+  color: var(--binder-color-text);
+  transition: box-shadow var(--binder-motion-duration-base) var(--binder-motion-ease-standard);
+}
+a.b-surface {
+  font-weight: inherit;
+  text-decoration: none;
+}
+.b-surface-flat {
+  border: 1px solid var(--binder-color-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.b-surface-accent {
+  border-top: var(--binder-border-width-accent) solid var(--binder-color-accent);
+  border-radius: 0;
+  background: var(--binder-color-surface-accent);
+  box-shadow: none;
+}
+.b-surface-muted {
+  background: var(--binder-color-surface-accent);
+  box-shadow: none;
+}
+.b-surface-hover:hover {
+  box-shadow: var(--binder-shadow-md);
+}
+.b-surface-flat.b-surface-hover:hover {
+  border-color: var(--binder-field-border-hover);
+  box-shadow: none;
+}
+.b-surface-flush {
+  --b-surface-padding: 0;
+}
+
+.b-shadow-sm {
+  box-shadow: var(--binder-shadow-sm);
+}
+.b-shadow-md {
+  box-shadow: var(--binder-shadow-md);
+}
+.b-shadow-lg {
+  box-shadow: var(--binder-shadow-lg);
+}
+.b-shadow-xl {
+  box-shadow: var(--binder-shadow-xl);
+}

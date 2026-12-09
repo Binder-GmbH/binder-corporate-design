@@ -19,6 +19,21 @@ partners, suppliers and integrators**.
 | [**design-principles.md**](design-principles.md) | The black/white/red triad, formal language, and the red line above titles. |
 | [**tokens/**](tokens/) | The palette as [JSON](tokens/colors.json), [CSS custom properties](tokens/colors.css) and [Sass variables](tokens/colors.scss). |
 
+## Design system (prototype)
+
+How BINDER looks on screen, for every web project: tokens, plain CSS components (prefix `b-`),
+light and dark, logo and icons, plus the same values for Bootstrap 5 and Tailwind 4.
+
+- **See it:** [the example page](https://binder-gmbh.github.io/binder-corporate-design/design/)
+- **For agents and tools:** [llms.txt](https://binder-gmbh.github.io/binder-corporate-design/llms.txt)
+- **Source:** [design/tokens.json](design/tokens.json) (Design Tokens Community Group format),
+  [design/icons.json](design/icons.json) (one Lucide icon per purpose), [design/src/](design/src/)
+- **Build:** `python3 tools/build_design.py` writes [dist/](dist/). Never edit dist/ by hand.
+- **Package:** `@binder-gmbh/design` on GitHub Packages, published by
+  [.github/workflows/release.yml](.github/workflows/release.yml) on every push to main
+  (CalVer, e.g. 2026.12.9). Use `@binder-gmbh/design/binder.css`, `/bootstrap`,
+  `/tailwind.css`, `/icons.css`, `/logo.css`.
+
 ## Quick start for developers
 
 ```html

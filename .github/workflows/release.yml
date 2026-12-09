@@ -1,0 +1,82 @@
+name: Check and release
+
+# Every push to main: check that the generated files match design/ and tokens/, then publish
+# @binder-gmbh/design to GitHub Packages with a CalVer version (2026.12.9, 2026.12.9-2 …) and tag
+# the commit. The brand guidelines page (docs/) is published by GitHub Pages on its own.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generated files are up to date
+        run: |
+          python3 tools/build.py
+          python3 tools/build_design.py
+          if ! git diff --exit-code; then
+            echo "::error::Generated files differ from design/ and tokens/. Run the build tools and commit."
+            exit 1
+          fi
+          if [ -n "$(git status --porcelain)" ]; then
+            git status --porcelain
+            echo "::error::Generated files are missing from the commit."
+            exit 1
+          fi
+
+  release:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Version
+        id: calver
+        run: |
+          TODAY=$(date -u +"%Y.%-m.%-d")
+          git fetch --tags
+          EXISTING=$(git tag -l "${TODAY}*" | sort -V)
+          if [ -z "$EXISTING" ]; then
+            TAG="$TODAY"
+          else
+            MAX=1
+            for t in $EXISTING; do
+              NUM=$(echo "$t" | sed "s/^${TODAY}//" | sed 's/^-//')
+              if [ -n "$NUM" ] && [ "$NUM" -gt "$MAX" ] 2>/dev/null; then MAX=$NUM; fi
+            done
+            TAG="${TODAY}-$((MAX + 1))"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Version: $TAG"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: '@binder-gmbh'
+      - name: Publish @binder-gmbh/design
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npm version "${{ steps.calver.outputs.tag }}" --no-git-tag-version
+          npm publish --tag latest
+      - name: Tag
+        run: |
+          git tag "${{ steps.calver.outputs.tag }}"
+          git push origin "${{ steps.calver.outputs.tag }}"

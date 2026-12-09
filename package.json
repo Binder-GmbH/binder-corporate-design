@@ -1,0 +1,34 @@
+{
+  "name": "@binder-gmbh/design",
+  "version": "0.0.0",
+  "description": "BINDER design system: tokens, plain CSS components, Bootstrap and Tailwind adapters, logo and icons.",
+  "license": "SEE LICENSE IN README.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Binder-GmbH/binder-corporate-design.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist",
+    "design/tokens.json",
+    "design/icons.json",
+    "tokens",
+    "logo/svg"
+  ],
+  "exports": {
+    ".": "./dist/binder.css",
+    "./binder.css": "./dist/binder.css",
+    "./tokens.css": "./dist/binder-tokens.css",
+    "./base.css": "./dist/binder-base.css",
+    "./logo.css": "./dist/binder-logo.css",
+    "./icons.css": "./dist/binder-icons.css",
+    "./bootstrap": "./dist/binder-bootstrap.scss",
+    "./tailwind.css": "./dist/binder-tailwind.css",
+    "./tokens.json": "./design/tokens.json",
+    "./icons.json": "./design/icons.json",
+    "./icons/*": "./dist/icons/*",
+    "./logo/*": "./logo/svg/*"
+  }
+}

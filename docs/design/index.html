@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BINDER Design System</title>
+    <link rel="stylesheet" href="binder-base.css" />
+    <link rel="stylesheet" href="binder.css" />
+    <link rel="stylesheet" href="binder-logo.css" />
+    <link rel="stylesheet" href="binder-icons.css" />
+    <style>
+      /* The page's own layout only; every element shown comes from the design system. */
+      @font-face {
+        font-family: 'Source Sans 3';
+        src: url(../fonts/SourceSans3VF-Upright.otf.woff2) format('woff2');
+        font-weight: 200 900;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Source Serif 4';
+        src: url(../fonts/SourceSerif4Variable-Italic.otf.woff2) format('woff2');
+        font-weight: 200 900;
+        font-style: italic;
+        font-display: swap;
+      }
+      .wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+      .top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.5rem; }
+      .top nav { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 1rem; }
+      .lead { max-width: 60ch; font-size: var(--binder-size-text-lead); font-weight: 300; }
+      .note { max-width: 68ch; color: var(--binder-color-text-muted); font-size: 1rem; }
+      .row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+      .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+      .ramp { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: 0.75rem; margin: 1rem 0 2rem; }
+      .sw { font-size: 0.875rem; line-height: 1.35; }
+      .sw i { display: block; height: 4.5rem; margin-bottom: 0.5rem; border: 1px solid var(--binder-color-border); }
+      .sw b { display: block; font-weight: 650; }
+      .sw code { color: var(--binder-color-text-muted); font-size: 0.75rem; }
+      pre { overflow: auto; margin: 1.5rem 0 0; padding: 1rem 1.25rem; border: 1px solid var(--binder-field-border); border-radius: var(--binder-size-radius-md); background: var(--binder-color-background); color: var(--binder-color-text); font: 0.8125rem/1.6 var(--binder-font-mono); }
+      h3 { margin-top: 2.5rem; }
+      .form-box { padding: 2rem; border-radius: var(--binder-size-radius-md); background: var(--binder-color-background); }
+      .theme { display: flex; gap: 0.5rem; }
+      .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.5rem; margin: 0.75rem 0 1.5rem; }
+      .icons div { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.25rem; font-size: 0.875rem; line-height: 1.2; }
+      .icons small { display: block; color: var(--binder-color-text-muted); font-size: 0.75rem; }
+      .gridcells > div { padding: 0.75rem 0; background: var(--binder-color-accent-tint); color: var(--binder-color-accent); font-size: 0.8125rem; font-weight: 650; text-align: center; }
+      .space { display: flex; align-items: center; gap: 1rem; margin: 0.35rem 0; font-size: 0.875rem; }
+      .space i { display: block; height: 0.75rem; background: var(--binder-color-accent); }
+      .motion { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+      .motion div { width: 11rem; padding: 1rem; border-radius: var(--binder-size-radius-sm); background: var(--binder-color-surface); box-shadow: var(--binder-shadow-sm); font-size: 0.875rem; cursor: default; }
+      .motion div:hover { transform: translateY(-4px); box-shadow: var(--binder-shadow-md); }
+      .theme [aria-pressed='true'] { background: var(--binder-color-accent-tint); }
+      .shadows { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); margin-top: 1.5rem; }
+      .shadows div { padding: 1.5rem; border-radius: var(--binder-size-radius-md); background: #fff; font-size: 0.9375rem; }
+    </style>
+  </head>
+  <body>
+    <header class="wrap top">
+      <span class="b-logo" role="img" aria-label="BINDER"></span>
+      <div class="theme" role="group" aria-label="Theme">
+        <button class="b-btn b-btn-outline b-btn-xs" data-set-theme="light" aria-pressed="true">Light</button>
+        <button class="b-btn b-btn-outline b-btn-xs" data-set-theme="dark" aria-pressed="false">Dark</button>
+        <button class="b-btn b-btn-outline b-btn-xs" data-set-theme="auto" aria-pressed="false">Auto</button>
+      </div>
+      <nav>
+        <a class="b-link" href="#colors">Colors</a>
+        <a class="b-link" href="#type">Type</a>
+        <a class="b-link" href="#buttons">Buttons</a>
+        <a class="b-link" href="#forms">Forms</a>
+        <a class="b-link" href="#content">Surfaces</a>
+        <a class="b-link" href="#icons">Icons</a>
+        <a class="b-link" href="#layout">Grid</a>
+        <a class="b-link" href="#motion">Motion</a>
+        <a class="b-link" href="#use">Use</a>
+      </nav>
+    </header>
+
+    <section class="b-section b-section-muted">
+      <div class="wrap">
+        <h1 class="b-title">BINDER Design System</h1>
+        <p class="lead">
+          One place for how BINDER looks on screen: colors, type, buttons, links, forms and the
+          logo. Plain CSS, so binder-world.com (Bootstrap), the portal (Tailwind), BINDER Forms
+          and every new tool share it.
+        </p>
+        <p class="note">Light and dark: switch at the top right. In a project: data-theme="light|dark|auto" on &lt;html&gt;.</p>
+        <div class="row" style="margin-top: 2rem">
+          <a class="b-btn b-btn-arrow" href="#use">Get started</a>
+          <a class="b-btn b-btn-outline b-btn-arrow" href="#buttons">See the buttons</a>
+          
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section" id="colors">
+      <div class="wrap">
+        <h2 class="b-title">Colors</h2>
+        <p class="note">
+          The corporate palette (tokens/colors.json). Black, white and BINDER Red carry the brand;
+          the grays structure, Red Dark is the hover of red, green is for sustainability topics,
+          the chart colors are for data only.
+        </p>
+        <h3>Primary and red</h3>
+        <div class="ramp">
+          <div class="sw"><i style="background: var(--binder-red)"></i><b>BINDER Red</b><code>--binder-red</code></div>
+          <div class="sw"><i style="background: var(--binder-red-dark)"></i><b>Red Dark</b><code>--binder-red-dark</code></div>
+          <div class="sw"><i style="background: var(--binder-red-300)"></i><b>Red 300</b><code>--binder-red-300</code></div>
+          <div class="sw"><i style="background: var(--binder-red-200)"></i><b>Red 200</b><code>--binder-red-200</code></div>
+          <div class="sw"><i style="background: var(--binder-red-100)"></i><b>Red 100</b><code>--binder-red-100</code></div>
+          <div class="sw"><i style="background: var(--binder-black)"></i><b>Black</b><code>--binder-black</code></div>
+          <div class="sw"><i style="background: var(--binder-white)"></i><b>White</b><code>--binder-white</code></div>
+          <div class="sw"><i style="background: var(--binder-green)"></i><b>BINDER Green</b><code>--binder-green</code></div>
+        </div>
+        <h3>Grays</h3>
+        <div class="ramp">
+          <div class="sw"><i style="background: var(--binder-gray-100)"></i><b>Porcelain 100</b><code>--binder-gray-100</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-200)"></i><b>Pearl 200</b><code>--binder-gray-200</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-300)"></i><b>Silver 300</b><code>--binder-gray-300</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-400)"></i><b>Ash 400</b><code>--binder-gray-400</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-500)"></i><b>Concrete 500</b><code>--binder-gray-500</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-600)"></i><b>Slate 600</b><code>--binder-gray-600</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-700)"></i><b>Basalt 700</b><code>--binder-gray-700</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-800)"></i><b>Anthracite 800</b><code>--binder-gray-800</code></div>
+          <div class="sw"><i style="background: var(--binder-gray-900)"></i><b>Graphite 900</b><code>--binder-gray-900</code></div>
+        </div>
+        <h3>Chart colors</h3>
+        <p class="note">
+          For data only, in the prescribed sequences (colors.md). In dark, each color gets a calmer
+          variant computed in OKLCH: same hue, 20 % less saturation, 10 % less lightness, dark
+          colors lifted to 3:1 against the page. Up to 7 values the colors of a sequence stay
+          clearly apart; from 8 values K/L and G/H come close, as K/L already do in the original.
+        </p>
+        <div class="ramp" data-theme="light" style="grid-template-columns: repeat(12, 1fr); padding: 1rem; background: var(--binder-color-background)">
+          <div class="sw"><i style="background: var(--binder-chart-a)"></i><b>A</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-b)"></i><b>B</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-c)"></i><b>C</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-d)"></i><b>D</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-e)"></i><b>E</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-f)"></i><b>F</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-g)"></i><b>G</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-h)"></i><b>H</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-i)"></i><b>I</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-j)"></i><b>J</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-k)"></i><b>K</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-l)"></i><b>L</b></div>
+        </div>
+        <div class="ramp" data-theme="dark" style="grid-template-columns: repeat(12, 1fr); padding: 1rem; color: var(--binder-color-text); background: var(--binder-color-background)">
+          <div class="sw"><i style="background: var(--binder-chart-a)"></i><b>A</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-b)"></i><b>B</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-c)"></i><b>C</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-d)"></i><b>D</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-e)"></i><b>E</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-f)"></i><b>F</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-g)"></i><b>G</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-h)"></i><b>H</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-i)"></i><b>I</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-j)"></i><b>J</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-k)"></i><b>K</b></div>
+          <div class="sw"><i style="background: var(--binder-chart-l)"></i><b>L</b></div>
+        </div>
+        <h3>By purpose</h3>
+        <p class="note">
+          What the components use. Today these follow binder-world.com, which partly has grays of
+          its own (body text #101010, section gray #f6f7f8, the field colors of BINDER Forms).
+          Bringing them onto the corporate grays is one change in one place: design/tokens.json.
+        </p>
+        <div class="ramp">
+          <div class="sw"><i style="background: var(--binder-color-text)"></i><b>Text</b><code>color-text</code></div>
+          <div class="sw"><i style="background: var(--binder-color-text-muted)"></i><b>Text muted</b><code>color-text-muted</code></div>
+          <div class="sw"><i style="background: var(--binder-color-accent-hover)"></i><b>Button hover</b><code>color-accent-hover</code></div>
+          <div class="sw"><i style="background: var(--binder-color-accent-tint)"></i><b>Red tint</b><code>color-accent-tint</code></div>
+          <div class="sw"><i style="background: var(--binder-color-secondary)"></i><b>Outline</b><code>color-secondary</code></div>
+          <div class="sw"><i style="background: var(--binder-color-surface-muted)"></i><b>Section gray</b><code>color-surface-muted</code></div>
+          <div class="sw"><i style="background: var(--binder-field-border)"></i><b>Field border</b><code>field-border</code></div>
+          <div class="sw"><i style="background: var(--binder-field-text)"></i><b>Field text</b><code>field-text</code></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section b-section-muted" id="type">
+      <div class="wrap">
+        <h2 class="b-title">Type</h2>
+        <p class="note">Source Sans 3 for everything; Source Serif 4 for quotations only. Headings in weight 650, body text 18 px, line height 1.4.</p>
+        <h1 style="margin-top: 2rem">Best conditions for your success</h1>
+        <h2>Dynamic climate chambers</h2>
+        <h3>Natural refrigerant CO₂</h3>
+        <h4>Technical data and downloads</h4>
+        <h5>Delivery and installation</h5>
+        <p class="lead">Lead text, light: precise simulation of climatic conditions for material testing.</p>
+        <p>
+          Body text. The MK CO₂ series covers dynamic temperature and humidity tests with a
+          natural refrigerant. <a class="b-link" href="#">Read more about the series</a> or
+          <a class="b-link" href="#">compare the models</a>.
+        </p>
+        <p><small>Small text: prices plus VAT, subject to change.</small></p>
+        <blockquote class="b-quote" style="max-width: 46rem; margin-top: 2.5rem">
+          “With BINDER we can simulate every climate our products will face, from the tropics to
+          the arctic, in one room.”
+          <footer><strong>Dr. Jane Doe</strong>, Head of Materials Testing</footer>
+        </blockquote>
+        <p class="note" style="margin-top: 1rem">
+          Quotations in Source Serif 4 italic, as typography.md asks. binder-world.com sets quotes
+          in Sans today.
+        </p>
+      </div>
+    </section>
+
+    <section class="b-section" id="buttons">
+      <div class="wrap">
+        <h2 class="b-title">Buttons</h2>
+        <p class="note">
+          As on binder-world.com since November 2026: rounded like the fields, a light gradient,
+          calm type in weight 650, the arrow as strong as the letters. One red button per view;
+          next to it the outline button or a link.
+        </p>
+        <div class="row" style="margin-top: 2rem">
+          <a class="b-btn b-btn-arrow" href="#">Request a quote</a>
+          <a class="b-btn b-btn-outline b-btn-arrow" href="#">Data sheet</a>
+          <a class="b-btn b-btn-outline-dark b-btn-arrow-back" href="#">Back</a>
+          <a class="b-btn b-btn-link" href="#">All downloads</a>
+        </div>
+        <h3>Light and dark context</h3>
+        <p class="note">
+          data-theme works on any element: a dark box on a light page brings its own ground, and
+          everything in it follows. The outline buttons turn white on dark.
+        </p>
+        <div class="cols" style="margin-top: 1.5rem">
+          <div data-theme="light" style="padding: 2rem; border-radius: var(--binder-size-radius-md); border: 1px solid var(--binder-color-border)">
+            <h4 style="margin-top: 0">Light box</h4>
+            <p>Text with a <a class="b-link" href="#">link</a> in it.</p>
+            <div class="row">
+              <a class="b-btn b-btn-arrow" href="#">Primary</a>
+              <a class="b-btn b-btn-outline" href="#">Outline</a>
+              <a class="b-btn b-btn-outline-dark" href="#">Outline dark</a>
+              <a class="b-btn b-btn-link" href="#">Link</a>
+            </div>
+            <div class="b-field" style="margin-top: 1.5rem">
+              <input class="b-input" id="ctx-light" placeholder=" " value="Demo Laborhandel GmbH" />
+              <label for="ctx-light">Company</label>
+            </div>
+          </div>
+          <div data-theme="dark" style="padding: 2rem; border-radius: var(--binder-size-radius-md); border: 1px solid var(--binder-color-border)">
+            <h4 style="margin-top: 0">Dark box</h4>
+            <p>Text with a <a class="b-link" href="#">link</a> in it.</p>
+            <div class="row">
+              <a class="b-btn b-btn-arrow" href="#">Primary</a>
+              <a class="b-btn b-btn-outline" href="#">Outline</a>
+              <a class="b-btn b-btn-outline-dark" href="#">Outline dark</a>
+              <a class="b-btn b-btn-link" href="#">Link</a>
+            </div>
+            <div class="b-field" style="margin-top: 1.5rem">
+              <input class="b-input" id="ctx-dark" placeholder=" " value="Demo Laborhandel GmbH" />
+              <label for="ctx-dark">Company</label>
+            </div>
+          </div>
+        </div>
+        <div class="row" style="margin-top: 1.5rem">
+          <button class="b-btn">Default</button>
+          <button class="b-btn b-btn-sm">Small</button>
+          <button class="b-btn b-btn-xs">Extra small</button>
+          <button class="b-btn b-btn-outline b-btn-xs">Extra small</button>
+          <button class="b-btn" disabled>Disabled</button>
+        </div>
+        <pre>&lt;a class="b-btn b-btn-arrow" href="…"&gt;Request a quote&lt;/a&gt;
+&lt;a class="b-btn b-btn-outline" href="…"&gt;Data sheet&lt;/a&gt;
+&lt;button class="b-btn b-btn-xs"&gt;Extra small&lt;/button&gt;</pre>
+      </div>
+    </section>
+    <section class="b-section b-section-muted" style="padding-block: 3rem">
+      <div class="wrap row">
+        <a class="b-btn b-btn-arrow" href="#">On gray</a>
+        <a class="b-btn b-btn-outline" href="#">Outline on gray</a>
+        <a class="b-btn b-btn-link" href="#">Link on gray</a>
+      </div>
+    </section>
+
+    <section class="b-section b-section-muted" id="forms">
+      <div class="wrap">
+        <h2 class="b-title">Forms</h2>
+        <p class="note">
+          The fields of BINDER Forms: the label sits in the field and moves up when there is a
+          value or the focus.
+        </p>
+        <div class="cols" style="margin-top: 2rem">
+          <form class="form-box b-form" onsubmit="return false">
+            <h4 style="margin: 0">Box</h4>
+            <div class="b-row">
+              <div class="b-field">
+                <select class="b-select" id="s1"><option>Ms</option><option>Mr</option><option>Mx</option></select>
+                <label for="s1">Salutation <span class="b-required">*</span></label>
+              </div>
+              <div class="b-field">
+                <input class="b-input" id="t1" placeholder=" " value="Demo Laborhandel GmbH" />
+                <label for="t1">Company <span class="b-required">*</span></label>
+              </div>
+            </div>
+            <div class="b-row">
+              <div class="b-field">
+                <input class="b-input" id="f1" placeholder=" " value="Paula" />
+                <label for="f1">First name <span class="b-required">*</span></label>
+              </div>
+              <div class="b-field">
+                <input class="b-input" id="l1" placeholder=" " />
+                <label for="l1">Last name <span class="b-required">*</span></label>
+              </div>
+            </div>
+            <div>
+              <div class="b-field">
+                <input class="b-input" id="e1" placeholder=" " value="paula@example" aria-invalid="true" aria-describedby="e1-err" />
+                <label for="e1">E-mail <span class="b-required">*</span></label>
+              </div>
+              <p class="b-error" id="e1-err">Please enter a complete e-mail address.</p>
+            </div>
+            <div>
+              <div class="b-field">
+                <textarea class="b-textarea" id="m1" placeholder=" "></textarea>
+                <label for="m1">Your message</label>
+              </div>
+              <p class="b-help">Model and serial number help us answer faster.</p>
+            </div>
+            <label class="b-check"><input type="checkbox" checked /> <span>Send me the BINDER newsletter<small>About once a month, unsubscribe at any time.</small></span></label>
+            <label class="b-check"><input type="radio" name="r1" checked /> Sales partner</label>
+            <label class="b-check"><input type="radio" name="r1" /> Service partner</label>
+            <label class="b-switch"><input type="checkbox" role="switch" checked /> Prices including VAT</label>
+            <div class="b-actions">
+              <button class="b-btn b-btn-arrow">Send request</button>
+              <button class="b-btn b-btn-outline" type="button">Cancel</button>
+            </div>
+          </form>
+          <div>
+            <h4 style="margin: 0 0 1rem">States</h4>
+            <div class="b-form form-box">
+              <div class="b-field">
+                <input class="b-input" id="x1" placeholder=" " />
+                <label for="x1">Empty</label>
+              </div>
+              <div class="b-field">
+                <input class="b-input" id="x2" placeholder=" " value="Filled" />
+                <label for="x2">Filled</label>
+              </div>
+              <div class="b-field">
+                <input class="b-input" id="x3" placeholder=" " value="100200" disabled />
+                <label for="x3">Disabled</label>
+              </div>
+              <div class="b-field">
+                <select class="b-select" id="x4"><option>Germany</option><option>Austria</option></select>
+                <label for="x4">Country</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <pre>&lt;div class="b-field"&gt;
+  &lt;input class="b-input" id="city" name="city" placeholder=" "&gt;
+  &lt;label for="city"&gt;City &lt;span class="b-required"&gt;*&lt;/span&gt;&lt;/label&gt;
+&lt;/div&gt;</pre>
+      </div>
+    </section>
+
+    <section class="b-section" id="content">
+      <div class="wrap">
+        <h2 class="b-title">Surfaces and shadows</h2>
+        <p class="note">
+          Grounds for boxes of any kind. What goes inside is up to the project; the system fixes
+          ground, edge, rounding and shadow.
+        </p>
+        <div class="cols" style="margin-top: 2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr))">
+          <a class="b-surface  b-surface-hover" href="#">
+            <h4 style="margin: 0 0 0.5rem">Raised</h4>
+            <p class="note" style="margin: 0">b-surface: white, 5 px, a shadow with a contour. Lifts on hover.</p>
+          </a>
+          <a class="b-surface b-surface-flat b-surface-hover" href="#">
+            <h4 style="margin: 0 0 0.5rem">Flat</h4>
+            <p class="note" style="margin: 0">b-surface-flat: white, grey edge, square (product slider).</p>
+          </a>
+          <a class="b-surface b-surface-accent b-surface-hover" href="#">
+            <h4 style="margin: 0 0 0.5rem">Accent</h4>
+            <p class="note" style="margin: 0">b-surface-accent: grey, square, red line on top (card grid).</p>
+          </a>
+          <a class="b-surface b-surface-muted b-surface-hover" href="#">
+            <h4 style="margin: 0 0 0.5rem">Grey</h4>
+            <p class="note" style="margin: 0">b-surface-muted: grey ground, no line.</p>
+          </a>
+        </div>
+        <div class="cols" style="margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr))">
+          <a class="b-surface b-surface-flush b-surface-hover" href="#" style="max-width: 20rem">
+            <img src="https://www.binder-world.com/fileadmin/user_upload/Main-website/International/EN/Images/Products/2025/Constant_climate_chambers/constant_climate_chamber-KBF720.jpg" alt="" style="display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover" />
+            <div style="padding: 1.5rem 2rem 2rem">
+              <h4 style="margin: 0 0 0.5rem">With an image</h4>
+              <p class="note" style="margin: 0">b-surface-flush: no inner space, the image runs to the edges.</p>
+            </div>
+          </a>
+        </div>
+        <h3>Shadows</h3>
+        <p class="note">Named as in Tailwind: sm, md, lg, xl. Each has a 1 px contour, a tight and a soft layer, so white on white keeps an edge. In dark the contour turns light.</p>
+        <div class="cols" style="margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr))">
+          <div class="b-surface b-shadow-sm"><b>shadow-sm</b><br /><code>--binder-shadow-sm</code><br /><span class="note">Surfaces at rest</span></div>
+          <div class="b-surface b-shadow-md"><b>shadow-md</b><br /><code>--binder-shadow-md</code><br /><span class="note">A clickable surface on hover</span></div>
+          <div class="b-surface b-shadow-lg"><b>shadow-lg</b><br /><code>--binder-shadow-lg</code><br /><span class="note">Dropdowns, sticky bars</span></div>
+          <div class="b-surface b-shadow-xl"><b>shadow-xl</b><br /><code>--binder-shadow-xl</code><br /><span class="note">Dialogs</span></div>
+        </div>
+        <div class="cols" style="margin-top: 1.5rem; padding: 2rem; background: var(--binder-color-surface-muted); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr))">
+          <div class="b-surface b-shadow-sm"><b>shadow-sm</b> on grey</div>
+          <div class="b-surface b-shadow-md"><b>shadow-md</b> on grey</div>
+          <div class="b-surface b-shadow-lg"><b>shadow-lg</b> on grey</div>
+          <div class="b-surface b-shadow-xl"><b>shadow-xl</b> on grey</div>
+        </div>
+        <h3>Notices</h3>
+        <div class="b-form" style="margin-top: 1rem">
+          <div class="b-alert"><strong>Note.</strong> Project registration is mandatory for WIC and dynamic climate chambers.</div>
+          <div class="b-alert b-alert-success"><strong>Thank you.</strong> We have received your request.</div>
+          <div class="b-alert b-alert-warning"><strong>Calibration due.</strong> KBF 720 was last calibrated 13 months ago.</div>
+          <div class="b-alert b-alert-danger"><strong>Could not send.</strong> Please try again in a moment.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section" id="icons">
+      <div class="wrap">
+        <h2 class="b-title">Icons</h2>
+        <p class="note">
+          One icon per purpose, all from Lucide (stroke 2, the color of the text). Use the purpose
+          name: in HTML and TYPO3 <code>&lt;span class="b-icon b-icon-download"&gt;&lt;/span&gt;</code>,
+          in Astro, Vue or React the Lucide package with the name below it. Sizes 16, 20 (default),
+          24, 32. Social media logos come from Simple Icons, product pictograms are BINDER's own.
+        </p>
+        <div class="row" style="margin-top: 1.5rem">
+          <a class="b-btn" href="#"><span class="b-icon b-icon-download" aria-hidden="true"></span>Data sheet</a>
+          <a class="b-btn b-btn-outline" href="#"><span class="b-icon b-icon-mail" aria-hidden="true"></span>Contact</a>
+          <span><span class="b-icon b-icon-sm b-icon-success" aria-hidden="true"></span> 16</span>
+          <span><span class="b-icon b-icon-success" aria-hidden="true"></span> 20</span>
+          <span><span class="b-icon b-icon-lg b-icon-success" aria-hidden="true"></span> 24</span>
+          <span><span class="b-icon b-icon-xl b-icon-success" aria-hidden="true"></span> 32</span>
+        </div>
+        <h3>Navigation</h3>
+        <div class="icons">
+          <div><span class="b-icon b-icon-lg b-icon-next" aria-hidden="true"></span><span>next<small>arrow-right</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-back" aria-hidden="true"></span><span>back<small>arrow-left</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-external" aria-hidden="true"></span><span>external<small>arrow-up-right</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-expand" aria-hidden="true"></span><span>expand<small>chevron-down</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-collapse" aria-hidden="true"></span><span>collapse<small>chevron-up</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-forward" aria-hidden="true"></span><span>forward<small>chevron-right</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-previous" aria-hidden="true"></span><span>previous<small>chevron-left</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-menu" aria-hidden="true"></span><span>menu<small>menu</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-close" aria-hidden="true"></span><span>close<small>x</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-more" aria-hidden="true"></span><span>more<small>ellipsis</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-home" aria-hidden="true"></span><span>home<small>house</small></span></div>
+        </div>
+        <h3>Actions</h3>
+        <div class="icons">
+          <div><span class="b-icon b-icon-lg b-icon-download" aria-hidden="true"></span><span>download<small>download</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-upload" aria-hidden="true"></span><span>upload<small>upload</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-search" aria-hidden="true"></span><span>search<small>search</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-filter" aria-hidden="true"></span><span>filter<small>list-filter</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-add" aria-hidden="true"></span><span>add<small>plus</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-remove" aria-hidden="true"></span><span>remove<small>minus</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-delete" aria-hidden="true"></span><span>delete<small>trash-2</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-edit" aria-hidden="true"></span><span>edit<small>pencil</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-copy" aria-hidden="true"></span><span>copy<small>copy</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-share" aria-hidden="true"></span><span>share<small>share-2</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-print" aria-hidden="true"></span><span>print<small>printer</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-link" aria-hidden="true"></span><span>link<small>link</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-reset" aria-hidden="true"></span><span>reset<small>rotate-ccw</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-send" aria-hidden="true"></span><span>send<small>send</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-view" aria-hidden="true"></span><span>view<small>eye</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-compare" aria-hidden="true"></span><span>compare<small>git-compare-arrows</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-favorite" aria-hidden="true"></span><span>favorite<small>heart</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-rate" aria-hidden="true"></span><span>rate<small>star</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-settings" aria-hidden="true"></span><span>settings<small>settings</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-login" aria-hidden="true"></span><span>login<small>log-in</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-logout" aria-hidden="true"></span><span>logout<small>log-out</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-play" aria-hidden="true"></span><span>play<small>play</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-pause" aria-hidden="true"></span><span>pause<small>pause</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-grid-view" aria-hidden="true"></span><span>grid-view<small>layout-grid</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-list-view" aria-hidden="true"></span><span>list-view<small>list</small></span></div>
+        </div>
+        <h3>Status</h3>
+        <div class="icons">
+          <div><span class="b-icon b-icon-lg b-icon-info" aria-hidden="true"></span><span>info<small>info</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-success" aria-hidden="true"></span><span>success<small>circle-check</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-warning" aria-hidden="true"></span><span>warning<small>triangle-alert</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-error" aria-hidden="true"></span><span>error<small>circle-alert</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-help" aria-hidden="true"></span><span>help<small>circle-question-mark</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-done" aria-hidden="true"></span><span>done<small>check</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-verified" aria-hidden="true"></span><span>verified<small>badge-check</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-secure" aria-hidden="true"></span><span>secure<small>shield-check</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-security-issue" aria-hidden="true"></span><span>security-issue<small>shield-alert</small></span></div>
+        </div>
+        <h3>Objects</h3>
+        <div class="icons">
+          <div><span class="b-icon b-icon-lg b-icon-document" aria-hidden="true"></span><span>document<small>file-text</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-document-download" aria-hidden="true"></span><span>document-download<small>file-down</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-document-add" aria-hidden="true"></span><span>document-add<small>file-plus</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-calendar" aria-hidden="true"></span><span>calendar<small>calendar</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-appointment" aria-hidden="true"></span><span>appointment<small>calendar-check</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-due-date" aria-hidden="true"></span><span>due-date<small>calendar-clock</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-time" aria-hidden="true"></span><span>time<small>clock</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-location" aria-hidden="true"></span><span>location<small>map-pin</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-world" aria-hidden="true"></span><span>world<small>globe</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-quote" aria-hidden="true"></span><span>quote<small>quote</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-knowledge" aria-hidden="true"></span><span>knowledge<small>book-open</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-news" aria-hidden="true"></span><span>news<small>megaphone</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-presentation" aria-hidden="true"></span><span>presentation<small>presentation</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-gift" aria-hidden="true"></span><span>gift<small>gift</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-inbox" aria-hidden="true"></span><span>inbox<small>inbox</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-explore" aria-hidden="true"></span><span>explore<small>compass</small></span></div>
+        </div>
+        <h3>People</h3>
+        <div class="icons">
+          <div><span class="b-icon b-icon-lg b-icon-user" aria-hidden="true"></span><span>user<small>user</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-users" aria-hidden="true"></span><span>users<small>users</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-invite" aria-hidden="true"></span><span>invite<small>user-plus</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-company" aria-hidden="true"></span><span>company<small>building</small></span></div>
+        </div>
+        <h3>Contact</h3>
+        <div class="icons">
+          <div><span class="b-icon b-icon-lg b-icon-mail" aria-hidden="true"></span><span>mail<small>mail</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-phone" aria-hidden="true"></span><span>phone<small>phone</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-chat" aria-hidden="true"></span><span>chat<small>message-square</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-support" aria-hidden="true"></span><span>support<small>headset</small></span></div>
+        </div>
+        <h3>Lab</h3>
+        <div class="icons">
+          <div><span class="b-icon b-icon-lg b-icon-device" aria-hidden="true"></span><span>device<small>package</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-add-device" aria-hidden="true"></span><span>add-device<small>package-plus</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-lab" aria-hidden="true"></span><span>lab<small>flask-conical</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-service" aria-hidden="true"></span><span>service<small>wrench</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-calibration" aria-hidden="true"></span><span>calibration<small>clipboard-check</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-temperature" aria-hidden="true"></span><span>temperature<small>thermometer</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-humidity" aria-hidden="true"></span><span>humidity<small>droplets</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-light" aria-hidden="true"></span><span>light<small>sun</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-co2" aria-hidden="true"></span><span>co2<small>cloud</small></span></div>
+          <div><span class="b-icon b-icon-lg b-icon-project" aria-hidden="true"></span><span>project<small>clipboard-list</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section b-section-muted" id="layout">
+      <div class="wrap">
+        <h2 class="b-title">Grid and spacing</h2>
+        <p class="note">
+          As binder-world.com: 12 columns, 30 px gutter, containers 540 / 720 / 960 / 1140 / 1430 px
+          at the breakpoints 576 / 768 / 992 / 1200 / 1450 px. <code>b-grid</code> with
+          <code>b-col-6</code>, <code>b-col-md-4</code> …
+        </p>
+        <div class="b-grid gridcells" style="margin-top: 1.5rem">
+          <div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div><div class="b-col-1">1</div>
+          <div class="b-col-md-4">md-4</div><div class="b-col-md-4">md-4</div><div class="b-col-md-4">md-4</div>
+          <div class="b-col-md-6">md-6</div><div class="b-col-md-6">md-6</div>
+          <div class="b-col-md-8">md-8</div><div class="b-col-md-4">md-4</div>
+        </div>
+        <h3>Spacing</h3>
+        <div class="space"><i style="width: var(--binder-space-1)"></i><code>space-1</code> 4 px</div><div class="space"><i style="width: var(--binder-space-2)"></i><code>space-2</code> 8 px</div><div class="space"><i style="width: var(--binder-space-3)"></i><code>space-3</code> 16 px</div><div class="space"><i style="width: var(--binder-space-4)"></i><code>space-4</code> 18 px</div><div class="space"><i style="width: var(--binder-space-5)"></i><code>space-5</code> 20 px</div><div class="space"><i style="width: var(--binder-space-6)"></i><code>space-6</code> 24 px</div><div class="space"><i style="width: var(--binder-space-7)"></i><code>space-7</code> 32 px</div><div class="space"><i style="width: var(--binder-space-8)"></i><code>space-8</code> 48 px</div>
+        <h3>Sections</h3>
+        <p class="note">Space above and below a section: <code>b-space-small</code> 80 px, <code>b-space-medium</code> 160 px, <code>b-space-large</code> 200 px; on small screens 48 / 80 / 160 px.</p>
+      </div>
+    </section>
+
+    <section class="b-section" id="motion">
+      <div class="wrap">
+        <h2 class="b-title">Motion and layers</h2>
+        <p class="note">
+          Three durations: fast 150 ms (colors: buttons, fields, links), base 200 ms (shadows, small
+          movements), slow 300 ms (the underline running back, panels). Easing ease-in-out, things
+          that appear with an emphasized curve. Visitors who ask for less motion get none.
+        </p>
+        <div class="motion">
+          <div style="transition: transform var(--binder-motion-duration-fast) var(--binder-motion-ease-standard), box-shadow var(--binder-motion-duration-fast) var(--binder-motion-ease-standard)">Fast · 150 ms<br />hover me</div>
+          <div style="transition: transform var(--binder-motion-duration-base) var(--binder-motion-ease-standard), box-shadow var(--binder-motion-duration-base) var(--binder-motion-ease-standard)">Base · 200 ms<br />hover me</div>
+          <div style="transition: transform var(--binder-motion-duration-slow) var(--binder-motion-ease-emphasized), box-shadow var(--binder-motion-duration-slow) var(--binder-motion-ease-emphasized)">Slow · 300 ms, emphasized<br />hover me</div>
+        </div>
+        <h3>Layers</h3>
+        <p class="note">
+          What lies above what (z-index), as Bootstrap and binder-world.com: dropdown 1000,
+          sticky 1020, fixed 1030, backdrop 1050, dialog 1055, popover 1070, tooltip 1080,
+          toast 1090. <code>--binder-layer-dialog</code> …
+        </p>
+      </div>
+    </section>
+
+    <section class="b-section b-section-muted" id="logo">
+      <div class="wrap">
+        <h2 class="b-title">Logo</h2>
+        <p class="note">The approved variants as classes. In color, black or white only (logo.md).</p>
+        <div class="row" style="gap: 3rem; margin-top: 1.5rem">
+          <span class="b-logo" role="img" aria-label="BINDER" style="--b-logo-height: 2.5rem"></span>
+          <span class="b-logo b-logo-black" role="img" aria-label="BINDER" style="--b-logo-height: 2.5rem"></span>
+          <span class="b-logo b-logo-symbol" role="img" aria-label="BINDER" style="--b-logo-height: 2.5rem"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="b-section" id="use">
+      <div class="wrap">
+        <h2 class="b-title">Use</h2>
+        <div class="cols" style="margin-top: 2rem">
+          <div>
+            <h4>Any page</h4>
+            <p class="note">Load the CSS, use the classes. binder-base.css adds headings and links without classes.</p>
+            <pre>&lt;link rel="stylesheet" href="binder.css"&gt;</pre>
+          </div>
+          <div>
+            <h4>binder-world.com (Bootstrap)</h4>
+            <p class="note">The variables of abstracts/_custom.scss come from here; btn-primary and form-floating keep working.</p>
+            <pre>@import "binder-bootstrap";
+@import "bootstrap/scss/bootstrap";</pre>
+          </div>
+          <div>
+            <h4>Portal (Tailwind 4)</h4>
+            <p class="note">Theme and classes: bg-accent, rounded-field, shadow-card, and the b-* classes.</p>
+            <pre>@import "tailwindcss";
+@import "binder-tailwind.css";
+@import "binder.css";</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      // Light, dark or the system's choice: data-theme on <html>
+      const buttons = document.querySelectorAll('[data-set-theme]')
+      const set = (theme) => {
+        document.documentElement.dataset.theme = theme
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === theme)))
+      }
+      buttons.forEach((b) => b.addEventListener('click', () => set(b.dataset.setTheme)))
+      const wanted = new URLSearchParams(location.search).get('theme')
+      if (wanted) set(wanted)
+    </script>
+  </body>
+</html>
