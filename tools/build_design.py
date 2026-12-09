@@ -4,8 +4,9 @@
 The palette comes from tokens/colors.json (run tools/build.py first when a color changes);
 design/tokens.json adds type, sizes, shadows and the semantic tokens on top of it. Outputs:
 
-    dist/binder-tokens.css     CSS custom properties only (--binder-*)
-    dist/binder.css            tokens + all components (classes b-*), in @layer binder
+    dist/binder-tokens.css     CSS custom properties only (--binder-*), no rules: safe inside
+                               embeds on other pages (BINDER Forms); data-theme needs binder.css
+    dist/binder.css            tokens + all components (button, field, title …), in @layer binder
     dist/binder-base.css       optional element defaults (h1, a, body …), in @layer binder-base
     dist/binder-logo.css       the logo variants as classes (logo …), embedded SVG
     dist/binder-icons.css      the icon vocabulary as classes (icon-download …), embedded SVG
@@ -529,7 +530,7 @@ def tailwind_css():
 def main():
     DIST.mkdir(exist_ok=True)
     files = {
-        "binder-tokens.css": HEADER + THEME_CSS + tokens_css(),
+        "binder-tokens.css": HEADER + tokens_css(),
         "binder.css": binder_css(),
         "binder-base.css": base_css(),
         "binder-logo.css": HEADER + "@layer binder {\n" + indent(logo_css()) + "\n}\n",

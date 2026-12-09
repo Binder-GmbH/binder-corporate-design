@@ -14,7 +14,7 @@ tokens.
 ## Files
 
 - [binder.css](design/binder.css): tokens and all components. Load this.
-- [binder-tokens.css](design/binder-tokens.css): the CSS variables only (`--binder-*`).
+- [binder-tokens.css](design/binder-tokens.css): the CSS variables only (`--binder-*`), no rules, so it is safe inside embeds on other pages.
 - [binder-base.css](design/binder-base.css): optional defaults for bare elements (body, headings, links).
 - [binder-logo.css](design/binder-logo.css): the logo as classes.
 - [binder-icons.css](design/binder-icons.css): the icon vocabulary as classes (`icon-download` …).
